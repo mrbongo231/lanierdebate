@@ -1,0 +1,31 @@
+{
+  "id": "result-2026-12-20-2026-deploy-check-2026",
+  "slug": "2026-deploy-check-2026",
+  "title": "Deploy Check 2026",
+  "archiveYear": 2026,
+  "datePrecision": "exact",
+  "startDate": "2026-12-20",
+  "endDate": null,
+  "eventMonth": null,
+  "postedOn": "2026-12-20",
+  "location": null,
+  "summary": "",
+  "teamAwards": [],
+  "eventGroups": [
+    {
+      "event": "Deploy Check",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": null,
+          "note": null
+        }
+      ]
+    }
+  ],
+  "origin": "coach",
+  "completeness": "complete",
+  "sources": []
+}
