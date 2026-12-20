@@ -15,11 +15,6 @@
       "label": "Sweepstakes",
       "placement": "1st",
       "note": null
-    },
-    {
-      "label": "Sweepstakes",
-      "placement": "1st",
-      "note": null
     }
   ],
   "eventGroups": [
@@ -78,9 +73,9 @@
       ]
     },
     {
-      "event": "Close out at QF’s - placement based on seeding",
+      "event": "Public Forum Debate",
       "division": null,
-      "note": null,
+      "note": "Close out at QF’s - placement based on seeding",
       "placements": [
         {
           "outcome": "1st",
@@ -113,8 +108,20 @@
           "note": null
         },
         {
+          "outcome": "Quarterfinalists",
+          "entrantDisplay": "Andreas Cousillas & Noel Mascarenhas",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Extemporaneous Speaking",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
           "outcome": "1st",
-          "entrantDisplay": "Andreas Cousillas & Noel Mascarenhas - Quarterfinalists Extemporaneous Speaking Viren Keswani",
+          "entrantDisplay": "Viren Keswani",
           "note": null
         },
         {
@@ -492,8 +499,20 @@
       "note": null,
       "placements": [
         {
+          "outcome": "2nd",
+          "entrantDisplay": "Celina AbuNasr, Maria Garza & Diya Vachani",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Vocal Solo",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
           "outcome": "1st",
-          "entrantDisplay": "Celina AbuNasr, Maria Garza & Diya Vachani - 2nd Vocal Solo Olivia Sawakuchi",
+          "entrantDisplay": "Olivia Sawakuchi",
           "note": null
         }
       ]

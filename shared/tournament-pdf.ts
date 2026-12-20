@@ -501,7 +501,9 @@ export function parseTournamentPdf(pages: PdfPageFragments[]): ParseResult {
         }
         const award = parseAwardLine(headerLine.text);
         if (award) {
-          teamAwards.push(award);
+          if (!teamAwards.some((item) => item.label === award.label && item.placement === award.placement)) {
+            teamAwards.push(award);
+          }
         } else {
           addIssue({
             severity: 'warning',
