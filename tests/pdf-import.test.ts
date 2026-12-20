@@ -47,8 +47,8 @@ async function parseFixture(file: string) {
   return parseTournamentPdf(extracted.pages);
 }
 
-function frag(str: string, x: number, y: number, width = 100, height = 10, bold = false): PositionedFragment {
-  return { str, x, y, width, height, bold };
+function frag(str: string, x: number, y: number, width = 100, height = 10, bold = false, italic = false): PositionedFragment {
+  return { str, x, y, width, height, bold, italic };
 }
 
 function singlePage(lines: PositionedFragment[]): PdfPageFragments[] {
@@ -123,6 +123,39 @@ test('synthetic Woodlands-style PDF fills 20 groups and 45 rows with no retyping
       assert.equal(placement.entrantDisplay, null);
     }
   }
+});
+
+test('italic subsection notes stay under their event and wrapped outcomes stay separate', () => {
+  const page = singlePage([
+    frag('FALL CLASSIC - OCTOBER 24, 2025', 200, 46, 212, 11),
+    frag('Public Forum Debate', 72, 89, 100, 10, true),
+    frag('Close out at QF’s - placement based on seeding', 72, 102, 240, 10, false, true),
+    frag('Ashwin Mohan & Akash Shah - 1st', 72, 115, 200),
+    frag('Andreas Cousillas & Noel Mascarenhas -', 72, 128, 200),
+    frag('Quarterfinalists', 72, 141, 80),
+    frag('Extemporaneous Speaking', 72, 160, 140, 10, true),
+    frag('Viren Keswani - 1st', 72, 173, 140),
+  ]);
+  const parsed = parseTournamentPdf(page);
+  assert.equal(parsed.counts.groups, 2);
+  assert.equal(parsed.counts.placements, 3);
+  const publicForum = parsed.candidate.eventGroups[0]!;
+  assert.equal(publicForum.event, 'Public Forum Debate');
+  assert.equal(publicForum.note, 'Close out at QF’s - placement based on seeding');
+  assert.deepEqual(
+    publicForum.placements.map((row) => [row.sourceEntrantLabel, row.outcome]),
+    [
+      ['Ashwin Mohan & Akash Shah', '1st'],
+      ['Andreas Cousillas & Noel Mascarenhas', 'Quarterfinalists'],
+    ],
+  );
+  const extemp = parsed.candidate.eventGroups[1]!;
+  assert.equal(extemp.event, 'Extemporaneous Speaking');
+  assert.equal(extemp.note, null);
+  assert.deepEqual(
+    extemp.placements.map((row) => [row.sourceEntrantLabel, row.outcome]),
+    [['Viren Keswani', '1st']],
+  );
 });
 
 test('one-column report parses cleanly', async () => {

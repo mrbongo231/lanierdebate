@@ -13,6 +13,7 @@ export interface PositionedFragment {
   width: number;
   height: number;
   bold?: boolean;
+  italic?: boolean;
 }
 
 export interface PdfPageFragments {
@@ -88,6 +89,7 @@ interface Line {
   xEnd: number;
   y: number;
   bold: boolean;
+  italic: boolean;
 }
 
 type RawIssue = Omit<ParseIssue, 'id'>;
@@ -300,6 +302,23 @@ function isLikelyContinuation(text: string): boolean {
   return /[,&]\s*$/u.test(text) || /\b(?:and|of|the|de|del|la|van|von|y)$/iu.test(text);
 }
 
+/**
+ * Some reports put an italic note under an event heading, such as
+ * "Close out at QF’s - placement based on seeding". It is part of the
+ * event, not a new event heading or a placement row.
+ */
+function isSubsectionLine(line: Line, suffix: SuffixMatch): boolean {
+  if (suffix.kind !== 'none') return false;
+  if (/,|&/u.test(line.text)) return false;
+  const cue = /^close[\s-]?out\b|\bplacement based on seeding\b|^seeding\b/iu;
+  return cue.test(line.text) || (line.italic && !isOrdinaryHeading(line.text));
+}
+
+function isOrdinaryHeading(text: string): boolean {
+  const words = normalizeSpaces(text).split(' ');
+  return words.length <= 8 && words.every((word) => /^[A-Z0-9]/u.test(word));
+}
+
 /** Coalesce positioned fragments into baseline-ordered lines. */
 export function coalesceLines(items: PositionedFragment[]): Line[] {
   const usable = items
@@ -344,6 +363,7 @@ export function coalesceLines(items: PositionedFragment[]): Line[] {
       let lastEnd: number | null = null;
       let firstX: number | null = null;
       let boldCount = 0;
+      let italicCount = 0;
       for (const item of segment) {
         const value = item.str;
         if (firstX === null) firstX = item.x;
@@ -355,6 +375,7 @@ export function coalesceLines(items: PositionedFragment[]): Line[] {
         text += value;
         lastEnd = item.x + Math.max(item.width, 0);
         if (item.bold) boldCount += 1;
+        if (item.italic) italicCount += 1;
       }
       const trimmedText = normalizeSpaces(text);
       if (!trimmedText) continue;
@@ -364,6 +385,7 @@ export function coalesceLines(items: PositionedFragment[]): Line[] {
         xEnd: lastEnd ?? firstX ?? 0,
         y: segment[0]!.y,
         bold: boldCount * 2 > segment.length,
+        italic: italicCount * 2 > segment.length,
       });
     }
   }
@@ -554,6 +576,41 @@ export function parseTournamentPdf(pages: PdfPageFragments[]): ParseResult {
 
       lines.forEach((line, lineIndex) => {
         const suffix = splitPlacementSuffix(line.text);
+        // A wrapped entry can put its outcome on the next line, for example
+        // "Andreas Cousillas & Noel Mascarenhas -" then "Quarterfinalists".
+        if (suffix.kind === 'none' && state.pending && state.currentGroup) {
+          const standalone = normalizeOutcome(line.text);
+          if (standalone) {
+            const label = normalizeSpaces(state.pending.lines.join(' ')).replace(/[-–—]+\s*$/u, '').trim();
+            state.pending = null;
+            state.currentGroup.placements.push({
+              outcome: standalone,
+              sourceEntrantLabel: label || null,
+              entrantDisplay: null,
+              note: null,
+            });
+            return;
+          }
+        }
+        // An italic subsection line belongs to the current event as a note.
+        if (state.currentGroup && isSubsectionLine(line, suffix)) {
+          if (state.pending) {
+            addIssue({
+              severity: 'warning',
+              type: 'interrupted-entry',
+              message: 'An entry was interrupted before its placement. Check the event and page.',
+              page: state.pending.page,
+              event: state.currentGroup?.event ?? null,
+              text: state.pending.lines.join(' '),
+            });
+            unmatchedLines += 1;
+            state.pending = null;
+          }
+          state.currentGroup.note = state.currentGroup.note
+            ? `${state.currentGroup.note} ${line.text}`
+            : line.text;
+          return;
+        }
         if (suffix.kind === 'outcome') {
           if (!state.currentGroup) {
             const implicit = openGroup(state, 'Unidentified event');

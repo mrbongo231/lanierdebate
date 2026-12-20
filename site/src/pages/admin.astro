@@ -447,6 +447,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         .map((group) => ({
           event: group.event,
           division: group.division,
+          note: group.note,
           placements: group.placements.map((placement) => ({
             outcome: placement.outcome,
             entrantDisplay: placement.sourceEntrantLabel ?? null,

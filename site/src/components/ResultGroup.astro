@@ -15,6 +15,7 @@ if (anonymous) {
 <section class="event-block">
   <h3>{group.event}</h3>
   {group.division && <p class="division">{group.division}</p>}
+  {group.note && <p class="event-note">{group.note}</p>}
   <ul>
     {anonymous ? [...counts.values()].map(({ label, count }) => (
       <li><span>{label}</span>{count > 1 && <small>{count} entries</small>}</li>
@@ -26,5 +27,4 @@ if (anonymous) {
       </li>
     ))}
   </ul>
-  {group.note && <p class="division">{group.note}</p>}
 </section>

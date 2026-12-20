@@ -32,6 +32,7 @@ interface PublishInput {
       eventGroups?: Array<{
       event: string;
       division?: string | null;
+      note?: string | null;
       placements?: Array<{ outcome: string; entrantDisplay?: string | null }>;
     }>;
 }
@@ -72,6 +73,12 @@ const publishInputSchema = z
               .string()
               .trim()
               .max(80)
+              .nullish()
+              .transform((value) => (value && value.length > 0 ? value : null)),
+            note: z
+              .string()
+              .trim()
+              .max(240)
               .nullish()
               .transform((value) => (value && value.length > 0 ? value : null)),
             placements: z
@@ -153,7 +160,7 @@ export function buildPublishedResult(input: unknown, now: Date = new Date()): Ad
       .map((group) => ({
         event: group.event,
         division: group.division ?? null,
-        note: null,
+        note: group.note ?? null,
         placements: (group.placements ?? []).map((placement) => ({
           outcome: placement.outcome,
           entrantDisplay: placement.entrantDisplay ?? null,

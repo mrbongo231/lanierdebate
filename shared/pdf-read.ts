@@ -105,6 +105,11 @@ function isBoldFont(fontName: string | undefined, fontFamily: string | undefined
   return /bold|black|heavy|semibold|demi/iu.test(label);
 }
 
+function isItalicFont(fontName: string | undefined, fontFamily: string | undefined): boolean {
+  const label = `${fontName ?? ''} ${fontFamily ?? ''}`;
+  return /italic|oblique/iu.test(label);
+}
+
 /**
  * Extract positioned text pages using a PDF.js-compatible module.
  * Kept separate from the browser worker wrapper so tests can pass the legacy Node build.
@@ -143,6 +148,7 @@ export async function extractPositionedPages(pdfjs: PdfJsLike, bytes: Uint8Array
           width: typeof item.width === 'number' ? item.width : 0,
           height: typeof item.height === 'number' ? item.height : 10,
           bold: isBoldFont(item.fontName, style?.fontFamily),
+          italic: isItalicFont(item.fontName, style?.fontFamily),
         });
       }
       if (items.length > 0) hasText = true;
