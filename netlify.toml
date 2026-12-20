@@ -1,0 +1,17 @@
+[build]
+  command = "npm run build"
+  publish = "site/dist"
+
+[build.environment]
+  NODE_VERSION = "22.23.4"
+
+[context.production.environment]
+  LANIER_STAGING = "0"
+
+[context.deploy-preview.environment]
+  LANIER_CONTENT_MODE = "archive"
+  LANIER_STAGING = "1"
+
+[context.branch-deploy.environment]
+  LANIER_CONTENT_MODE = "archive"
+  LANIER_STAGING = "1"

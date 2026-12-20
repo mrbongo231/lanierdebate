@@ -1,0 +1,243 @@
+[
+  {
+    "id": "fixture-2015-sample-city-invitational",
+    "slug": "2015-sample-city-invitational",
+    "title": "Sample City Invitational",
+    "archiveYear": 2015,
+    "datePrecision": "exact",
+    "startDate": "2015-10-24",
+    "endDate": "2015-10-25",
+    "eventMonth": null,
+    "postedOn": "2015-10-28",
+    "location": "Sample City",
+    "summary": "Synthetic fixture record for local development. The team earned first in sweepstakes.",
+    "teamAwards": [{ "label": "Sweepstakes", "placement": "1st", "note": null }],
+    "eventGroups": [
+      {
+        "event": "Public Forum Debate",
+        "division": null,
+        "note": null,
+        "placements": [
+          { "outcome": "1st", "entrantDisplay": "Approved Entrant", "note": null },
+          { "outcome": "Semifinalists", "entrantDisplay": null, "note": null }
+        ]
+      },
+      {
+        "event": "Original Oratory",
+        "division": "Novice",
+        "note": null,
+        "placements": [{ "outcome": "Finalist", "entrantDisplay": null, "note": null }]
+      }
+    ],
+    "origin": "archive",
+    "completeness": "complete",
+    "sources": [{ "label": "Fixture archive source", "url": "https://example.org/fixture/2015-sample-city" }]
+  },
+  {
+    "id": "fixture-2018-fixture-valley-classic",
+    "slug": "2018-fixture-valley-classic",
+    "title": "Fixture Valley Classic",
+    "archiveYear": 2018,
+    "datePrecision": "month",
+    "startDate": null,
+    "endDate": null,
+    "eventMonth": "2018-11",
+    "postedOn": "2018-11-06",
+    "location": null,
+    "summary": "Synthetic fixture record with month-only date precision.",
+    "teamAwards": [
+      { "label": "Large-school sweepstakes", "placement": "1st", "note": null },
+      { "label": "Citizenship award", "placement": null, "note": null }
+    ],
+    "eventGroups": [],
+    "origin": "archive",
+    "completeness": "partial",
+    "sources": [{ "label": "Fixture archive source", "url": "https://example.org/fixture/2018-fixture-valley" }]
+  },
+  {
+    "id": "fixture-2019-demo-ridge-tournament",
+    "slug": "2019-demo-ridge-tournament",
+    "title": "Demo Ridge Tournament",
+    "archiveYear": 2019,
+    "datePrecision": "year",
+    "startDate": null,
+    "endDate": null,
+    "eventMonth": null,
+    "postedOn": null,
+    "location": null,
+    "summary": "Synthetic fixture record with year-only precision and no posted date.",
+    "teamAwards": [{ "label": "Sweepstakes", "placement": "2nd", "note": null }],
+    "eventGroups": [],
+    "origin": "archive",
+    "completeness": "partial",
+    "sources": []
+  },
+  {
+    "id": "fixture-2020-example-spring-tournament",
+    "slug": "2020-example-spring-tournament",
+    "title": "Example Spring Tournament",
+    "archiveYear": 2020,
+    "datePrecision": "exact",
+    "startDate": "2020-12-12",
+    "endDate": null,
+    "eventMonth": null,
+    "postedOn": null,
+    "location": null,
+    "summary": "Synthetic fixture record for an exact event date with no posted date.",
+    "teamAwards": [{ "label": "Sweepstakes", "placement": "1st", "note": null }],
+    "eventGroups": [],
+    "origin": "archive",
+    "completeness": "complete",
+    "sources": []
+  },
+  {
+    "id": "fixture-2021-sample-olle-invitational",
+    "slug": "2021-sample-olle-invitational",
+    "title": "Sample Olle Invitational",
+    "archiveYear": 2021,
+    "datePrecision": "exact",
+    "startDate": "2021-03-06",
+    "endDate": null,
+    "eventMonth": null,
+    "postedOn": "2021-03-07",
+    "location": null,
+    "summary": "Synthetic fixture record with a third-place overall award.",
+    "teamAwards": [{ "label": "Overall", "placement": "3rd", "note": null }],
+    "eventGroups": [],
+    "origin": "archive",
+    "completeness": "complete",
+    "sources": []
+  },
+  {
+    "id": "fixture-2022-example-westfield-tournament",
+    "slug": "2022-example-westfield-tournament",
+    "title": "Example Westfield Tournament",
+    "archiveYear": 2022,
+    "datePrecision": "exact",
+    "startDate": "2022-03-05",
+    "endDate": null,
+    "eventMonth": null,
+    "postedOn": "2022-03-06",
+    "location": null,
+    "summary": "Synthetic fixture record for search by tournament name and year.",
+    "teamAwards": [{ "label": "Sweepstakes", "placement": "1st", "note": null }],
+    "eventGroups": [],
+    "origin": "archive",
+    "completeness": "complete",
+    "sources": []
+  },
+  {
+    "id": "fixture-2023-example-state-championship",
+    "slug": "2023-example-state-championship",
+    "title": "Example State Championship",
+    "archiveYear": 2023,
+    "datePrecision": "exact",
+    "startDate": "2023-04-29",
+    "endDate": null,
+    "eventMonth": null,
+    "postedOn": "2023-05-01",
+    "location": null,
+    "summary": "Synthetic fixture record with co-champions and an event close-out note.",
+    "teamAwards": [{ "label": "Overall sweepstakes", "placement": "1st", "note": null }],
+    "eventGroups": [
+      {
+        "event": "Public Forum Debate",
+        "division": null,
+        "note": "Fixture pairs closed out the final round.",
+        "placements": [
+          { "outcome": "Co-champions", "entrantDisplay": null, "note": null },
+          { "outcome": "Co-champions", "entrantDisplay": null, "note": null }
+        ]
+      }
+    ],
+    "origin": "archive",
+    "completeness": "complete",
+    "sources": []
+  },
+  {
+    "id": "fixture-2024-example-austin-tournament",
+    "slug": "2024-example-austin-tournament",
+    "title": "Example Austin Tournament",
+    "archiveYear": 2024,
+    "datePrecision": "exact",
+    "startDate": "2024-10-19",
+    "endDate": null,
+    "eventMonth": null,
+    "postedOn": "2024-10-21",
+    "location": null,
+    "summary": "Synthetic fixture record: second-place sweepstakes and Public Forum semifinal close-out.",
+    "teamAwards": [{ "label": "Sweepstakes", "placement": "2nd", "note": null }],
+    "eventGroups": [],
+    "origin": "archive",
+    "completeness": "partial",
+    "sources": []
+  },
+  {
+    "id": "fixture-2025-sample-nationals",
+    "slug": "2025-sample-nationals",
+    "title": "Sample Middle School Nationals",
+    "archiveYear": 2025,
+    "datePrecision": "exact",
+    "startDate": "2025-06-18",
+    "endDate": "2025-06-20",
+    "eventMonth": null,
+    "postedOn": "2025-07-04",
+    "location": "Fixture City",
+    "summary": "Synthetic fixture record with a range of dates and a named team award.",
+    "teamAwards": [{ "label": "Overall School of Excellence", "placement": null, "note": null }],
+    "eventGroups": [
+      {
+        "event": "Public Forum Debate",
+        "division": null,
+        "note": null,
+        "placements": [{ "outcome": "Finalist", "entrantDisplay": null, "note": null }]
+      }
+    ],
+    "origin": "archive",
+    "completeness": "complete",
+    "sources": [{ "label": "Fixture archive source", "url": "https://example.org/fixture/2025-nationals" }]
+  },
+  {
+    "id": "fixture-2025-synthetic-fall-classic",
+    "slug": "2025-synthetic-fall-classic",
+    "title": "Synthetic Fall Classic",
+    "archiveYear": 2025,
+    "datePrecision": "exact",
+    "startDate": "2025-11-15",
+    "endDate": null,
+    "eventMonth": null,
+    "postedOn": "2025-11-17",
+    "location": "Fixture Town",
+    "summary": "Synthetic fixture record shaped like a coach-uploaded report, with outcomes only and no entrant names.",
+    "teamAwards": [{ "label": "Overall", "placement": "2nd", "note": null }],
+    "eventGroups": [
+      {
+        "event": "Public Forum Debate",
+        "division": null,
+        "note": null,
+        "placements": [{ "outcome": "2nd", "entrantDisplay": null, "note": null }]
+      },
+      {
+        "event": "Lincoln-Douglas Speaker Award",
+        "division": null,
+        "note": null,
+        "placements": [{ "outcome": "2nd", "entrantDisplay": null, "note": null }]
+      },
+      {
+        "event": "Impromptu Speaking",
+        "division": null,
+        "note": null,
+        "placements": [{ "outcome": "1st", "entrantDisplay": null, "note": null }]
+      },
+      {
+        "event": "Readers Theatre",
+        "division": null,
+        "note": null,
+        "placements": [{ "outcome": "3rd", "entrantDisplay": null, "note": null }]
+      }
+    ],
+    "origin": "coach",
+    "completeness": "complete",
+    "sources": []
+  }
+]

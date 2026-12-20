@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResultList from '../../components/ResultList.astro';
+import YearLinks from '../../components/YearLinks.astro';
+import { coverageYears, getYearCounts, loadResults, sortResultsByPosted } from '../../lib/results';
+
+const results = sortResultsByPosted(loadResults());
+const years = coverageYears(results);
+const counts = getYearCounts();
+---
+
+<BaseLayout title="Tournament results" description="Search the Lanier Speech & Debate tournament archive by year, tournament, or event.">
+  <header class="page-intro">
+    <h1>Tournament results</h1>
+    {results.length > 0 && <p class="lede">{results.length} tournaments <span aria-hidden="true">·</span> {years[0]}–{years.at(-1)}</p>}
+    {results.some((result) => result.origin === 'archive' && result.completeness === 'partial') && (
+      <p class="archive-coverage">Some historical tournaments and placements are still being recovered.</p>
+    )}
+  </header>
+  <div class="archive-layout">
+    <aside class="archive-sidebar">
+      <h2>By year</h2>
+      <YearLinks years={years} counts={counts} />
+    </aside>
+    <div class="archive-main">
+      <form class="search-panel" role="search" data-result-search action="/results/" method="get" hidden>
+        <label for="result-search-input">Search tournaments</label>
+        <div class="search-field">
+          <input id="result-search-input" name="q" type="search" autocomplete="off" placeholder="Tournament, year, or event" />
+          <button type="button" data-result-clear hidden>Clear</button>
+        </div>
+        <p class="search-count" data-result-count role="status">Showing all {results.length} results.</p>
+        <p class="notice" data-result-empty hidden>No results match your search.</p>
+      </form>
+      <section aria-label="Results" data-result-list>
+        {results.length > 0 ? <ResultList results={results} /> : <p>No tournament results are published yet.</p>}
+      </section>
+    </div>
+  </div>
+  <script src="../../scripts/result-search.ts"></script>
+</BaseLayout>

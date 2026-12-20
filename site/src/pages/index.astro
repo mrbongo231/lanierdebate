@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ResultList from '../components/ResultList.astro';
+import { PROGRAM } from '../content/program';
+import { formatDateLabel, getRecentResults, loadResults, resultPath } from '../lib/results';
+
+const featured = loadResults().find((result) => result.slug === '2025-woodlands-middle-school-classic');
+const award = featured?.teamAwards[0];
+const recent = getRecentResults(4).filter((result) => result.id !== featured?.id).slice(0, 3);
+---
+
+<BaseLayout title={PROGRAM.name}>
+  <section class="home-hero">
+    <h1>Speech &amp; Debate</h1>
+    <div class="actions">
+      <a href="/results/">Browse results</a>
+      <a href="/join/">How to join</a>
+    </div>
+  </section>
+
+  {featured && award && (
+    <section class="home-latest" aria-labelledby="latest-heading">
+      <h2 id="latest-heading">Latest result</h2>
+      <a class="latest-result" href={resultPath(featured.slug)}>
+        <span class="latest-date">{formatDateLabel(featured)}</span>
+        <span class="latest-line"><strong>{award.placement ? `${award.placement} ${award.label}` : award.label}</strong> <span class="latest-title">{featured.title}</span></span>
+      </a>
+    </section>
+  )}
+
+  {recent.length > 0 && (
+    <section class="home-results" aria-labelledby="recent-heading">
+      <div class="section-head">
+        <h2 id="recent-heading">Recent results</h2>
+        <a class="text-link" href="/results/">All results</a>
+      </div>
+      <ResultList results={recent} />
+    </section>
+  )}
+</BaseLayout>

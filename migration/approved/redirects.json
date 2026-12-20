@@ -1,0 +1,332 @@
+[
+  {
+    "from": "/6th-grade-debate.html",
+    "to": "/join/#grade-6",
+    "note": "Observed nav path; grade section id on Join page."
+  },
+  {
+    "from": "/7th-grade-debate.html",
+    "to": "/join/#grade-7",
+    "note": "Observed nav path; grade section id on Join page."
+  },
+  {
+    "from": "/8th-grade-debate.html",
+    "to": "/join/#grade-8",
+    "note": "Observed nav path; grade section id on Join page."
+  },
+  {
+    "from": "/lanier-speech--debate-resources.html",
+    "to": "/resources/",
+    "note": "Observed nav path; curated resources."
+  },
+  {
+    "from": "/tournament-forms.html",
+    "to": "/resources/#tournament-forms",
+    "note": "Observed nav path; obsolete forms point to the approved replacement channel section."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news",
+    "to": "/results/",
+    "note": "Observed news root; redirects to the results archive."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/previous/2",
+    "to": "/results/",
+    "note": "Observed pagination discovery path; maps to the results archive."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/2nd-place-sweeps-pf-semis-close-out-at-austin-hs",
+    "to": "/results/year/2024/",
+    "note": "Observed October 2024 results permalink; maps to the 2024 year page in the fixture build. Approved record: /results/2024-austin-high-school-tournament/."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/july-04th-2025",
+    "to": "/results/year/2025/",
+    "note": "Observed July 2025 permalink; maps to the 2025 year page. Approved record: /results/2025-nsda-middle-school-nationals/."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/team-6th-graders-shine-at-top-dawg-invitational",
+    "to": "/results/year/2025/",
+    "note": "Observed October 2025 permalink; maps to the 2025 year page. Approved record: /results/2025-top-dawg-invitational/."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/team-returns-to-klein-oak-first-time-since-2019",
+    "to": "/results/year/2025/",
+    "note": "Observed November 2025 permalink; maps to the 2025 year page. Approved record: /results/2025-klein-oak-tournament/."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/07-2015",
+    "to": "/results/year/2015/",
+    "note": "Observed monthly archive link (07-2015); maps to the 2015 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/08-2015",
+    "to": "/results/year/2015/",
+    "note": "Observed monthly archive link (08-2015); maps to the 2015 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/09-2015",
+    "to": "/results/year/2015/",
+    "note": "Observed monthly archive link (09-2015); maps to the 2015 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/10-2015",
+    "to": "/results/year/2015/",
+    "note": "Observed monthly archive link (10-2015); maps to the 2015 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/12-2015",
+    "to": "/results/year/2015/",
+    "note": "Observed monthly archive link (12-2015); maps to the 2015 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/08-2016",
+    "to": "/results/year/2016/",
+    "note": "Observed monthly archive link (08-2016); maps to the 2016 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/08-2018",
+    "to": "/results/year/2018/",
+    "note": "Observed monthly archive link (08-2018); maps to the 2018 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/09-2018",
+    "to": "/results/year/2018/",
+    "note": "Observed monthly archive link (09-2018); maps to the 2018 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/10-2018",
+    "to": "/results/year/2018/",
+    "note": "Observed monthly archive link (10-2018); maps to the 2018 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/11-2018",
+    "to": "/results/year/2018/",
+    "note": "Observed monthly archive link (11-2018); maps to the 2018 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/12-2018",
+    "to": "/results/year/2018/",
+    "note": "Observed monthly archive link (12-2018); maps to the 2018 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/01-2019",
+    "to": "/results/year/2019/",
+    "note": "Observed monthly archive link (01-2019); maps to the 2019 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/02-2019",
+    "to": "/results/year/2019/",
+    "note": "Observed monthly archive link (02-2019); maps to the 2019 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/04-2019",
+    "to": "/results/year/2019/",
+    "note": "Observed monthly archive link (04-2019); maps to the 2019 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/08-2019",
+    "to": "/results/year/2019/",
+    "note": "Observed monthly archive link (08-2019); maps to the 2019 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/10-2019",
+    "to": "/results/year/2019/",
+    "note": "Observed monthly archive link (10-2019); maps to the 2019 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/11-2019",
+    "to": "/results/year/2019/",
+    "note": "Observed monthly archive link (11-2019); maps to the 2019 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/01-2020",
+    "to": "/results/year/2020/",
+    "note": "Observed monthly archive link (01-2020); maps to the 2020 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/10-2020",
+    "to": "/results/year/2020/",
+    "note": "Observed monthly archive link (10-2020); maps to the 2020 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/12-2020",
+    "to": "/results/year/2020/",
+    "note": "Observed monthly archive link (12-2020); maps to the 2020 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/01-2021",
+    "to": "/results/year/2021/",
+    "note": "Observed monthly archive link (01-2021); maps to the 2021 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/02-2021",
+    "to": "/results/year/2021/",
+    "note": "Observed monthly archive link (02-2021); maps to the 2021 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/03-2021",
+    "to": "/results/year/2021/",
+    "note": "Observed monthly archive link (03-2021); maps to the 2021 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/10-2021",
+    "to": "/results/year/2021/",
+    "note": "Observed monthly archive link (10-2021); maps to the 2021 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/11-2021",
+    "to": "/results/year/2021/",
+    "note": "Observed monthly archive link (11-2021); maps to the 2021 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/12-2021",
+    "to": "/results/year/2021/",
+    "note": "Observed monthly archive link (12-2021); maps to the 2021 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/02-2022",
+    "to": "/results/year/2022/",
+    "note": "Observed monthly archive link (02-2022); maps to the 2022 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/03-2022",
+    "to": "/results/year/2022/",
+    "note": "Observed monthly archive link (03-2022); maps to the 2022 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/04-2022",
+    "to": "/results/year/2022/",
+    "note": "Observed monthly archive link (04-2022); maps to the 2022 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/08-2022",
+    "to": "/results/year/2022/",
+    "note": "Observed monthly archive link (08-2022); maps to the 2022 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/09-2022",
+    "to": "/results/year/2022/",
+    "note": "Observed monthly archive link (09-2022); maps to the 2022 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/10-2022",
+    "to": "/results/year/2022/",
+    "note": "Observed monthly archive link (10-2022); maps to the 2022 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/11-2022",
+    "to": "/results/year/2022/",
+    "note": "Observed monthly archive link (11-2022); maps to the 2022 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/12-2022",
+    "to": "/results/year/2022/",
+    "note": "Observed monthly archive link (12-2022); maps to the 2022 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/02-2023",
+    "to": "/results/year/2023/",
+    "note": "Observed monthly archive link (02-2023); maps to the 2023 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/04-2023",
+    "to": "/results/year/2023/",
+    "note": "Observed monthly archive link (04-2023); maps to the 2023 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/05-2023",
+    "to": "/results/year/2023/",
+    "note": "Observed monthly archive link (05-2023); maps to the 2023 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/06-2023",
+    "to": "/results/year/2023/",
+    "note": "Observed monthly archive link (06-2023); maps to the 2023 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/08-2023",
+    "to": "/results/year/2023/",
+    "note": "Observed monthly archive link (08-2023); maps to the 2023 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/09-2023",
+    "to": "/results/year/2023/",
+    "note": "Observed monthly archive link (09-2023); maps to the 2023 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/10-2023",
+    "to": "/results/year/2023/",
+    "note": "Observed monthly archive link (10-2023); maps to the 2023 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/11-2023",
+    "to": "/results/year/2023/",
+    "note": "Observed monthly archive link (11-2023); maps to the 2023 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/12-2023",
+    "to": "/results/year/2023/",
+    "note": "Observed monthly archive link (12-2023); maps to the 2023 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/01-2024",
+    "to": "/results/year/2024/",
+    "note": "Observed monthly archive link (01-2024); maps to the 2024 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/02-2024",
+    "to": "/results/year/2024/",
+    "note": "Observed monthly archive link (02-2024); maps to the 2024 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/04-2024",
+    "to": "/results/year/2024/",
+    "note": "Observed monthly archive link (04-2024); maps to the 2024 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/06-2024",
+    "to": "/results/year/2024/",
+    "note": "Observed monthly archive link (06-2024); maps to the 2024 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/08-2024",
+    "to": "/results/year/2024/",
+    "note": "Observed monthly archive link (08-2024); maps to the 2024 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/09-2024",
+    "to": "/results/year/2024/",
+    "note": "Observed monthly archive link (09-2024); maps to the 2024 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/10-2024",
+    "to": "/results/year/2024/",
+    "note": "Observed monthly archive link (10-2024); maps to the 2024 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/01-2025",
+    "to": "/results/year/2025/",
+    "note": "Observed monthly archive link (01-2025); maps to the 2025 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/07-2025",
+    "to": "/results/year/2025/",
+    "note": "Observed monthly archive link (07-2025); maps to the 2025 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/08-2025",
+    "to": "/results/year/2025/",
+    "note": "Observed monthly archive link (08-2025); maps to the 2025 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/10-2025",
+    "to": "/results/year/2025/",
+    "note": "Observed monthly archive link (10-2025); maps to the 2025 year page."
+  },
+  {
+    "from": "/latest-lanier-speech--debate-news/archives/11-2025",
+    "to": "/results/year/2025/",
+    "note": "Observed monthly archive link (11-2025); maps to the 2025 year page."
+  }
+]

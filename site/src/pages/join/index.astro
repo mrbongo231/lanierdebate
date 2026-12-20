@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROGRAM } from '../../content/program';
+---
+
+<BaseLayout title="Join the team">
+  <article class="prose">
+    <h1>Join the team</h1>
+    <p class="lede">Lanier offers a speech and debate elective and an after-school club.</p>
+    <div class="join-options">
+      <section id="grade-7">
+        <span id="grade-8"></span>
+        <h2>Elective · Grades 6–8</h2>
+        <p>Students can take speech and debate as an elective at Lanier.</p>
+      </section>
+      <section id="grade-6">
+        <h2>Club · Grade 6</h2>
+        <p>The after-school club is open to sixth graders who are not enrolled in the elective.</p>
+      </section>
+    </div>
+    <a class="button button-primary" href={PROGRAM.officialProgramUrl}>Joining information from Lanier</a>
+  </article>
+</BaseLayout>

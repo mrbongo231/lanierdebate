@@ -1,0 +1,19 @@
+---
+import { formatDateLabel, resultPath, searchTextFor, type TournamentResult } from '../lib/results';
+
+const { result } = Astro.props as { result: TournamentResult };
+const award = result.teamAwards[0];
+const date = result.datePrecision === 'year' && result.postedOn
+  ? `Posted ${formatDateLabel({ ...result, datePrecision: 'exact', startDate: result.postedOn })}`
+  : formatDateLabel(result);
+const rowCount = result.eventGroups.reduce((total, group) => total + group.placements.length, 0);
+const outcome = award
+  ? [award.placement, award.label === 'Team placement' ? 'place' : award.label].filter(Boolean).join(' ')
+  : rowCount > 0 ? `${rowCount} recorded ${rowCount === 1 ? 'placement' : 'placements'}` : null;
+---
+
+<a class="result-row" href={resultPath(result.slug)} data-result-item data-search={searchTextFor(result)}>
+  <span class="result-row-date">{date}</span>
+  <span class="result-row-title">{result.title}</span>
+  {outcome && <span class="result-row-award">{outcome}</span>}
+</a>

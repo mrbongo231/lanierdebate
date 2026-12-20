@@ -1,0 +1,2 @@
+FAKE_PRIVATE_NOTE_SENTINEL_DO_NOT_PUBLISH
+This file represents a fake private note used in privacy tests. It must never appear in a snapshot or the public build.

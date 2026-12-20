@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ResultList from '../../../components/ResultList.astro';
+import YearLinks from '../../../components/YearLinks.astro';
+import { coverageYears, getYearCounts, loadResults, sortYearResults, type TournamentResult } from '../../../lib/results';
+
+export function getStaticPaths() {
+  const results = loadResults();
+  return coverageYears(results).map((year) => ({
+    params: { year: String(year) },
+    props: { year, results: sortYearResults(results.filter((result) => result.archiveYear === year)) },
+  }));
+}
+
+const { year, results } = Astro.props as { year: number; results: TournamentResult[] };
+const years = coverageYears(loadResults());
+---
+
+<BaseLayout title={`${year} tournament results`}>
+  <header class="page-intro">
+    <a class="back-link" href="/results/">← All results</a>
+    <h1>{year} results</h1>
+  </header>
+  <div class="archive-layout">
+    <aside class="archive-sidebar">
+      <h2>By year</h2>
+      <YearLinks years={years} counts={getYearCounts()} currentYear={year} />
+    </aside>
+    <section class="archive-main" aria-label={`${year} tournament results`}>
+      {results.length ? <ResultList results={results} /> : <p class="notice">No tournament results have been recovered for {year}.</p>}
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,38 @@
+{
+  "name": "lanier-speech-debate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "site",
+    "studio"
+  ],
+  "scripts": {
+    "dev": "node --import tsx scripts/prepare-results.ts && npm --workspace site run dev",
+    "studio:dev": "npm --workspace studio run dev",
+    "build": "node --import tsx scripts/prepare-results.ts && npm --workspace site run build && node --import tsx scripts/prepare-redirects.ts && node --import tsx scripts/check-dist.ts",
+    "preview": "npm --workspace site run preview",
+    "check": "tsc -p tsconfig.json --noEmit && tsc -p studio/tsconfig.json --noEmit && npm --workspace site run check",
+    "test": "node --import tsx --test tests/results.test.ts tests/pdf-import.test.ts tests/recovery.test.ts tests/admin.test.ts",
+    "test:e2e": "playwright test",
+    "recover:inventory": "node --import tsx scripts/recover-inventory.ts",
+    "recover:extract": "node --import tsx scripts/extract-results.ts",
+    "recover:restore": "node --import tsx scripts/restore-results.ts",
+    "cms:import": "node --import tsx scripts/make-import.ts"
+  },
+  "dependencies": {
+    "@lanier/shared": "*"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@sanity/client": "8.18.0",
+    "@types/node": "24.10.1",
+    "cheerio": "1.2.0",
+    "pdfjs-dist": "6.5.438",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "zod": "3.25.76"
+  }
+}

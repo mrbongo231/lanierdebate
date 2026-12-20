@@ -1,0 +1,12 @@
+---
+import ResultCard from './ResultCard.astro';
+import type { TournamentResult } from '../lib/results';
+
+const { results } = Astro.props as { results: TournamentResult[] };
+---
+
+{results.length > 0 && (
+  <ul class="result-list">
+    {results.map((result) => <li><ResultCard result={result} /></li>)}
+  </ul>
+)}

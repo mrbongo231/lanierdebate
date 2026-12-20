@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROGRAM } from '../../content/program';
+---
+
+<BaseLayout title="About the team">
+  <article class="prose">
+    <h1>About the team</h1>
+    <p class="lede">Lanier Middle School’s speech and debate program was founded in 1997.</p>
+    <div class="actions">
+      <a class="button button-primary" href="/results/">Explore the results archive</a>
+      <a class="button button-secondary" href={PROGRAM.officialProgramUrl}>School program page</a>
+    </div>
+  </article>
+</BaseLayout>

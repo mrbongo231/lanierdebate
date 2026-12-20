@@ -1,0 +1,497 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Coach sign-in" description="Coach sign-in for posting tournament results." noindex>
+  <section class="admin-page" data-admin>
+    <div data-admin-loading>
+      <p class="admin-kicker">Coach tools</p>
+      <h1>Coach sign-in</h1>
+      <p class="admin-lede">Checking sign-in status…</p>
+    </div>
+
+    <div data-admin-login hidden>
+      <p class="admin-kicker">Coach tools</p>
+      <h1>Coach sign-in</h1>
+      <p class="admin-lede">Sign in to post tournament results to the website.</p>
+      <form class="admin-login" data-login-form novalidate>
+        <div class="admin-field">
+          <label for="admin-password">Admin password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="admin-primary">Sign in</button>
+      </form>
+    </div>
+
+    <div data-admin-panel hidden>
+      <header class="admin-head">
+        <div>
+          <p class="admin-kicker">Coach tools</p>
+          <h1>Post a result</h1>
+        </div>
+        <button type="button" class="admin-quiet" data-logout>Sign out</button>
+      </header>
+      <p class="admin-lede">
+        Upload one tournament results PDF. The page reads the file in your browser and turns it into a result page. The
+        PDF is not uploaded. Entrant names from the PDF appear on the result page, so check them before you publish.
+      </p>
+
+      <section class="admin-section">
+        <h2>Choose the results PDF</h2>
+        <p class="admin-small">Select one tournament report. The file stays in your browser.</p>
+        <form class="admin-upload" data-upload-form>
+          <label class="admin-file" for="admin-pdf">
+            <input id="admin-pdf" type="file" accept=".pdf,application/pdf" />
+          </label>
+        </form>
+      </section>
+
+      <form class="admin-publish admin-section" data-publish-form hidden>
+        <h2>Check and publish</h2>
+        <p class="admin-summary" data-preview></p>
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label for="admin-title">Tournament title</label>
+            <input id="admin-title" name="title" maxlength="140" required />
+          </div>
+          <div class="admin-field">
+            <label for="admin-date">Tournament date</label>
+            <input id="admin-date" name="date" type="date" />
+            <p class="admin-hint">Leave empty if the report has no date.</p>
+          </div>
+        </div>
+        <button type="submit" class="admin-primary">Publish result</button>
+      </form>
+
+      <div class="admin-done" data-done hidden></div>
+
+      <section class="admin-section admin-manage" data-manage hidden>
+        <div class="admin-manage-head">
+          <div>
+            <h2>Delete a result</h2>
+            <p class="admin-small">Remove an incomplete or wrong result page.</p>
+          </div>
+          <p class="admin-small admin-count" data-results-count></p>
+        </div>
+        <div class="admin-field admin-filter">
+          <label for="admin-filter">Find a result</label>
+          <input id="admin-filter" type="search" placeholder="Title or year" data-filter />
+        </div>
+        <ul class="admin-results" data-results-list></ul>
+      </section>
+    </div>
+
+    <p class="admin-status" data-admin-status role="status" aria-live="polite"></p>
+    <noscript><p>This page needs JavaScript to read the PDF in your browser.</p></noscript>
+  </section>
+</BaseLayout>
+
+<style>
+  .admin-page { max-width: 46rem; padding-block: clamp(1.9rem, 5vw, 3rem) 3.5rem; }
+  .admin-page h1 { margin-bottom: .45rem; }
+  .admin-kicker {
+    margin: 0 0 .2rem; font-family: var(--sans); font-size: .72rem; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  }
+  .admin-lede { color: var(--muted); max-width: 38rem; margin: 0; }
+  .admin-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+
+  .admin-page label {
+    display: block; margin-bottom: .3rem; font-family: var(--sans); font-size: .78rem;
+    font-weight: 600; color: var(--muted);
+  }
+  .admin-page input[type='password'], .admin-page input[type='text'],
+  .admin-page input[type='date'], .admin-page input[type='search'], .admin-page input:not([type]) {
+    display: block; width: 100%; padding: .52rem .62rem; border: 1px solid var(--line); border-radius: 0;
+    background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: .93rem; line-height: 1.35;
+  }
+  .admin-page input[type='password']:focus, .admin-page input[type='text']:focus,
+  .admin-page input[type='date']:focus, .admin-page input[type='search']:focus,
+  .admin-page input:not([type]):focus { border-color: var(--accent); outline: 1px solid var(--accent); outline-offset: -1px; }
+
+  .admin-page input[type='file'] {
+    display: block; width: 100%; max-width: 30rem; font-family: var(--sans); font-size: .85rem; color: var(--muted);
+  }
+  .admin-page input[type='file']::file-selector-button {
+    margin-right: .8rem; padding: .48rem .85rem; border: 1px solid var(--line); border-radius: 0;
+    background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: .85rem; cursor: pointer;
+  }
+  .admin-page input[type='file']::file-selector-button:hover { border-color: var(--ink); }
+
+  .admin-page :global(button) {
+    padding: .5rem .95rem; border: 1px solid var(--line); border-radius: 0; background: transparent;
+    color: var(--ink); font-family: var(--sans); font-size: .85rem; line-height: 1.2; cursor: pointer;
+  }
+  .admin-page :global(button):disabled { opacity: .5; cursor: not-allowed; }
+  .admin-page :global(.admin-primary) { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .admin-page :global(.admin-primary):hover:not(:disabled) { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--paper); }
+  .admin-page :global(.admin-quiet) { padding: .38rem .75rem; border-color: var(--line); color: var(--muted); }
+  .admin-page :global(.admin-quiet):hover { border-color: var(--ink); color: var(--ink); }
+  .admin-page :global(.admin-danger) {
+    padding: .15rem 0; border-color: transparent; background: transparent; color: var(--muted);
+    font-size: .78rem; text-decoration: underline; text-underline-offset: .16em;
+  }
+  .admin-page :global(.admin-danger):hover:not(:disabled) { border-color: transparent; background: transparent; color: #8a1f1f; }
+
+  .admin-login { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .7rem; margin-top: 1.5rem; }
+  .admin-login .admin-field { flex: 1 1 16rem; max-width: 24rem; }
+  .admin-section { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .admin-section h2 { font-size: 1.2rem; line-height: 1.3; margin-bottom: .3rem; }
+  .admin-small { margin: 0 0 .8rem; font-family: var(--sans); font-size: .78rem; line-height: 1.5; color: var(--muted); }
+  .admin-hint { margin: .3rem 0 0; font-family: var(--sans); font-size: .75rem; line-height: 1.45; color: var(--muted); }
+  .admin-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1rem 1.1rem; margin: .9rem 0 1.1rem; }
+  .admin-summary { margin: .4rem 0 1rem; font-size: .98rem; }
+  .admin-summary :global(ul) {
+    margin: .45rem 0 0; padding-left: 1.1rem; font-family: var(--sans); font-size: .82rem;
+    line-height: 1.55; color: var(--muted);
+  }
+  .admin-done {
+    margin-top: 1.25rem; padding: .7rem .95rem; border-left: 3px solid var(--accent);
+    background: var(--paper); font-size: .95rem;
+  }
+  .admin-done :global(p) { margin: 0; }
+  .admin-done :global(p + p) { margin-top: .2rem; }
+  .admin-done :global(a) { font-family: var(--sans); font-size: .85rem; font-weight: 600; }
+  .admin-status { min-height: 1.3em; margin: 1rem 0 0; font-family: var(--sans); font-size: .85rem; color: var(--muted); }
+  .admin-status.is-error { color: #8a1f1f; }
+
+  .admin-manage-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .admin-count { margin: .2rem 0 0; white-space: nowrap; }
+  .admin-filter { max-width: 24rem; margin-top: .9rem; }
+  .admin-results {
+    margin: .85rem 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line);
+    max-height: 24rem; overflow-y: auto; font-family: var(--sans);
+  }
+  .admin-results :global(li) {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: .8rem;
+    padding: .58rem .35rem .58rem 0; border-top: 1px solid var(--line-soft);
+  }
+  .admin-results :global(a) { font-size: .9rem; line-height: 1.4; }
+  .admin-results :global(.admin-result-meta) { color: var(--muted); font-size: .76rem; white-space: nowrap; }
+
+  @media (max-width: 560px) {
+    .admin-grid { grid-template-columns: minmax(0, 1fr); }
+    .admin-head, .admin-manage-head { flex-direction: column; gap: .5rem; }
+    .admin-results :global(li) { gap: .5rem; }
+  }
+</style>
+
+<script>
+  import { readResultsPdfFromFile } from '@lanier/shared/pdf-read';
+  import { hasBlockingIssues, parseTournamentPdf, type ParsedCandidate } from '@lanier/shared/tournament-pdf';
+
+  const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector);
+
+  const loading = $('[data-admin-loading]');
+  const loginBox = $('[data-admin-login]');
+  const panel = $('[data-admin-panel]');
+  const statusEl = $('[data-admin-status]');
+  const loginForm = $<HTMLFormElement>('[data-login-form]');
+  const passwordInput = $<HTMLInputElement>('#admin-password');
+  const logoutBtn = $<HTMLButtonElement>('[data-logout]');
+  const pdfInput = $<HTMLInputElement>('#admin-pdf');
+  const publishForm = $<HTMLFormElement>('[data-publish-form]');
+  const titleInput = $<HTMLInputElement>('#admin-title');
+  const dateInput = $<HTMLInputElement>('#admin-date');
+  const previewEl = $('[data-preview]');
+  const doneEl = $('[data-done]');
+  const manageEl = $('[data-manage]');
+  const filterInput = $<HTMLInputElement>('[data-filter]');
+  const resultsList = $<HTMLUListElement>('[data-results-list]');
+  const resultsCount = $('[data-results-count]');
+
+  interface ResultEntry {
+    slug: string;
+    title: string;
+    year: number | null;
+    incomplete: boolean;
+    source: 'published' | 'archive';
+  }
+
+  let candidate: ParsedCandidate | null = null;
+  let resultEntries: ResultEntry[] = [];
+
+  function setStatus(message: string, isError = false) {
+    if (statusEl) {
+      statusEl.textContent = message;
+      statusEl.classList.toggle('is-error', isError);
+    }
+  }
+
+  function showLogin(message = '') {
+    loading?.setAttribute('hidden', '');
+    panel?.setAttribute('hidden', '');
+    loginBox?.removeAttribute('hidden');
+    setStatus(message, Boolean(message));
+  }
+
+  function showPanel() {
+    loading?.setAttribute('hidden', '');
+    loginBox?.setAttribute('hidden', '');
+    panel?.removeAttribute('hidden');
+    setStatus('');
+    void loadResults();
+  }
+
+  function renderResults() {
+    if (!resultsList) return;
+    const query = (filterInput?.value ?? '').trim().toLowerCase();
+    const shown = resultEntries.filter(
+      (entry) =>
+        !query || entry.title.toLowerCase().includes(query) || String(entry.year ?? '').includes(query),
+    );
+    resultsList.textContent = '';
+    for (const entry of shown) {
+      const li = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = `/results/${entry.slug}/`;
+      link.textContent = entry.title;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      const meta = document.createElement('span');
+      meta.className = 'admin-result-meta';
+      meta.textContent = [
+        entry.year ? String(entry.year) : '',
+        entry.incomplete ? 'Incomplete' : '',
+        entry.source === 'published' ? 'Coach entry' : '',
+      ]
+        .filter(Boolean)
+        .join(' · ');
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'admin-danger';
+      removeBtn.textContent = 'Delete';
+      removeBtn.addEventListener('click', () => void deleteEntry(entry, removeBtn));
+      li.append(link, meta, removeBtn);
+      resultsList.append(li);
+    }
+    if (resultsCount) resultsCount.textContent = shown.length === 0 ? 'No results match.' : `${shown.length} results`;
+  }
+
+  async function loadResults() {
+    try {
+      const { response, data } = await api('results');
+      if (!response.ok || !data.ok) {
+        if (response.status !== 401) {
+          setStatus(typeof data.error === 'string' ? data.error : 'Could not load the result list.', true);
+        }
+        return;
+      }
+      resultEntries = Array.isArray(data.results) ? (data.results as ResultEntry[]) : [];
+      manageEl?.removeAttribute('hidden');
+      renderResults();
+    } catch {
+      setStatus('Could not load the result list. Check your connection.', true);
+    }
+  }
+
+  async function deleteEntry(entry: ResultEntry, button: HTMLButtonElement) {
+    if (!window.confirm(`Delete "${entry.title}"? This removes its result page from the site.`)) return;
+    button.disabled = true;
+    setStatus('Deleting the result…');
+    try {
+      const { response, data } = await api('delete', { slug: entry.slug });
+      if (response.status === 401) {
+        resetUpload();
+        showLogin('Your session ended. Sign in again.');
+        return;
+      }
+      if (!response.ok || !data.ok) {
+        setStatus(typeof data.error === 'string' ? data.error : 'The result was not deleted. Try again.', true);
+        button.disabled = false;
+        return;
+      }
+      resultEntries = resultEntries.filter((item) => item.slug !== entry.slug);
+      renderResults();
+      setStatus(typeof data.message === 'string' ? data.message : 'Deleted.');
+    } catch {
+      setStatus('Could not reach the server. Check your connection and try again.', true);
+      button.disabled = false;
+    }
+  }
+
+  filterInput?.addEventListener('input', renderResults);
+
+  function resetUpload() {
+    candidate = null;
+    publishForm?.setAttribute('hidden', '');
+    doneEl?.setAttribute('hidden', '');
+    if (doneEl) doneEl.textContent = '';
+    if (previewEl) previewEl.textContent = '';
+  }
+
+  async function api(action: string, body?: Record<string, unknown>) {
+    const response = await fetch(`/api/admin?action=${encodeURIComponent(action)}`, {
+      method: body ? 'POST' : 'GET',
+      credentials: 'same-origin',
+      headers: body ? { 'Content-Type': 'application/json' } : {},
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    let data: Record<string, unknown> = {};
+    try {
+      data = (await response.json()) as Record<string, unknown>;
+    } catch {
+      data = {};
+    }
+    return { response, data };
+  }
+
+  function escapeText(value: string): string {
+    const span = document.createElement('span');
+    span.textContent = value;
+    return span.innerHTML;
+  }
+
+  loginForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const password = passwordInput?.value ?? '';
+    if (!password) {
+      setStatus('Enter the admin password.', true);
+      return;
+    }
+    setStatus('Signing in…');
+    try {
+      const { response, data } = await api('login', { password });
+      if (!response.ok || !data.ok) {
+        setStatus(typeof data.error === 'string' ? data.error : 'Sign-in failed. Try again.', true);
+        return;
+      }
+      if (passwordInput) passwordInput.value = '';
+      showPanel();
+    } catch {
+      setStatus('Could not reach the sign-in service. Check your connection and try again.', true);
+    }
+  });
+
+  logoutBtn?.addEventListener('click', async () => {
+    try {
+      await api('logout', {});
+    } catch {
+      // Sign out locally even if the request fails.
+    }
+    resetUpload();
+    if (pdfInput) pdfInput.value = '';
+    showLogin();
+  });
+
+  pdfInput?.addEventListener('change', async () => {
+    const file = pdfInput.files?.[0];
+    if (!file) return;
+    resetUpload();
+    setStatus(`Reading ${file.name} in your browser…`);
+
+    const extraction = await readResultsPdfFromFile({
+      name: file.name,
+      size: file.size,
+      arrayBuffer: () => file.arrayBuffer(),
+    });
+    if (!extraction.ok) {
+      setStatus(extraction.message, true);
+      return;
+    }
+    const parsed = parseTournamentPdf(extraction.pages);
+    candidate = parsed.candidate;
+    if (hasBlockingIssues(parsed)) {
+      const firstError = parsed.issues.find((issue) => issue.severity === 'error');
+      setStatus(firstError?.message ?? 'This PDF could not be turned into a result page.', true);
+      candidate = null;
+      return;
+    }
+
+    const warnings = parsed.issues.filter((issue) => issue.severity === 'warning');
+    if (titleInput) titleInput.value = candidate.title;
+    if (dateInput) dateInput.value = candidate.startDate ?? '';
+    if (previewEl) {
+      const events = candidate.eventGroups
+        .filter((group) => group.placements.length > 0)
+        .map((group) => {
+          const names = group.placements
+            .map((placement) => placement.sourceEntrantLabel ?? '')
+            .filter(Boolean)
+            .join(', ');
+          return `${escapeText(group.event)} (${group.placements.length})${names ? `: ${escapeText(names)}` : ''}`;
+        });
+      previewEl.innerHTML =
+        `Found <strong>${parsed.counts.groups}</strong> event groups, <strong>${parsed.counts.placements}</strong> ` +
+        `placements and <strong>${parsed.counts.teamAwards}</strong> team awards.` +
+        (events.length > 0 ? `<ul><li>${events.join('</li><li>')}</li></ul>` : '');
+    }
+    publishForm?.removeAttribute('hidden');
+    setStatus(
+      warnings.length > 0
+        ? `Check the result before publishing. ${warnings.length} line(s) in the PDF need a look.`
+        : 'Checked the PDF. Change the title or date if needed, then publish.',
+      false,
+    );
+  });
+
+  publishForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!candidate) return;
+    const title = titleInput?.value.trim() ?? '';
+    if (!title) {
+      setStatus('Enter a tournament title.', true);
+      return;
+    }
+    const date = dateInput?.value || null;
+    const button = publishForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) button.disabled = true;
+    setStatus('Publishing the result…');
+
+    const payload = {
+      title,
+      date,
+      teamAwards: candidate.teamAwards.map((award) => ({ label: award.label, placement: award.placement })),
+      eventGroups: candidate.eventGroups
+        .filter((group) => group.placements.length > 0)
+        .map((group) => ({
+          event: group.event,
+          division: group.division,
+          placements: group.placements.map((placement) => ({
+            outcome: placement.outcome,
+            entrantDisplay: placement.sourceEntrantLabel ?? null,
+          })),
+        })),
+    };
+
+    try {
+      const { response, data } = await api('publish', payload);
+      if (response.status === 401) {
+        resetUpload();
+        showLogin('Your session ended. Sign in again.');
+        return;
+      }
+      if (!response.ok || !data.ok) {
+        setStatus(typeof data.error === 'string' ? data.error : 'The result was not published. Try again.', true);
+        return;
+      }
+      const path = typeof data.path === 'string' ? data.path : '';
+      if (doneEl && path) {
+        doneEl.innerHTML =
+          `<p>${escapeText(typeof data.message === 'string' ? data.message : 'Published.')}</p>` +
+          `<p><a href="${encodeURI(path)}">Open the new result page</a></p>`;
+        doneEl.removeAttribute('hidden');
+      }
+      setStatus('Result published.');
+      publishForm.setAttribute('hidden', '');
+    } catch {
+      setStatus('Could not reach the server. Check your connection and try again.', true);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+
+  (async () => {
+    try {
+      const { response, data } = await api('session');
+      if (!response.ok || !data.ok) {
+        showLogin(typeof data.error === 'string' ? data.error : 'Coach sign-in is not available.');
+        return;
+      }
+      if (data.authenticated) showPanel();
+      else showLogin();
+    } catch {
+      showLogin('Could not reach the sign-in service. Check that the site is deployed with its functions.');
+    }
+  })();
+</script>

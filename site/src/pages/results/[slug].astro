@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResultGroup from '../../components/ResultGroup.astro';
+import { formatDateLabel, loadResults, yearPath, type TournamentResult } from '../../lib/results';
+
+export function getStaticPaths() {
+  return loadResults().map((result) => ({ params: { slug: result.slug }, props: { result } }));
+}
+
+const { result } = Astro.props as { result: TournamentResult };
+const date = result.startDate || result.eventMonth ? formatDateLabel(result) : null;
+const posted = result.postedOn && formatDateLabel({ ...result, datePrecision: 'exact', startDate: result.postedOn, endDate: null });
+const hasUnnamedEntries = result.eventGroups.some((group) => group.placements.some((row) => !row.entrantDisplay));
+---
+
+<BaseLayout title={result.title} description={`${result.title} results for Lanier Speech & Debate, ${result.archiveYear}.`}>
+  <article class="result-detail">
+    <header class="page-intro">
+      <nav aria-label="Breadcrumb" class="breadcrumbs">
+        <a href="/results/">Results</a><span aria-hidden="true">/</span><a href={yearPath(result.archiveYear)}>{result.archiveYear}</a>
+      </nav>
+      <h1>{result.title}</h1>
+      <p class="detail-date">{date ?? (posted ? `Posted ${posted}` : result.archiveYear)}{result.location && <span> · {result.location}</span>}</p>
+    </header>
+    {result.teamAwards.length > 0 && (
+      <section class="detail-section" aria-labelledby="awards-heading">
+        <h2 id="awards-heading">Team awards</h2>
+        <ul class="award-list">
+          {result.teamAwards.map((award) => (
+            <li>{award.placement && <strong>{award.placement}</strong>} <span>{award.label}</span>{award.note && <small>{award.note}</small>}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {result.eventGroups.length > 0 && (
+      <section class="detail-section" aria-labelledby="events-heading">
+        <h2 id="events-heading">Event results</h2>
+        {hasUnnamedEntries && <p class="event-note">{result.origin === 'coach' ? 'This result was published without entrant names. Upload the PDF again to add them.' : 'Some entrant names were unavailable in the published results.'}</p>}
+        <div class="event-grid">
+          {result.eventGroups.map((group) => <ResultGroup group={group} />)}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

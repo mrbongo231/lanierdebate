@@ -1,0 +1,30 @@
+---
+import type { EventGroup } from '@lanier/shared/results';
+const { group } = Astro.props as { group: EventGroup };
+const anonymous = group.placements.every((row) => !row.entrantDisplay && !row.note);
+const counts = new Map<string, { label: string; count: number }>();
+if (anonymous) {
+  for (const { outcome } of group.placements) {
+    const key = outcome.toLowerCase();
+    const previous = counts.get(key);
+    counts.set(key, { label: outcome, count: (previous?.count ?? 0) + 1 });
+  }
+}
+---
+
+<section class="event-block">
+  <h3>{group.event}</h3>
+  {group.division && <p class="division">{group.division}</p>}
+  <ul>
+    {anonymous ? [...counts.values()].map(({ label, count }) => (
+      <li><span>{label}</span>{count > 1 && <small>{count} entries</small>}</li>
+    )) : group.placements.map((row) => (
+      <li class="placement-row">
+        <span>{row.entrantDisplay ?? 'Entrant unavailable'}</span>
+        <span class="placement-outcome">{row.outcome}</span>
+        {row.note && <small>{row.note}</small>}
+      </li>
+    ))}
+  </ul>
+  {group.note && <p class="division">{group.note}</p>}
+</section>

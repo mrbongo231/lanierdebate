@@ -1,0 +1,16 @@
+---
+import { yearPath } from '../lib/results';
+const { years, counts, currentYear } = Astro.props as { years: number[]; counts: Record<number, number>; currentYear?: number };
+---
+
+<nav class="year-nav" aria-label="Results by year">
+  <ul>
+    {[...years].reverse().map((year) => (
+      <li>
+        <a href={yearPath(year)} aria-current={year === currentYear ? 'page' : undefined}>
+          <span>{year}</span><span class="year-count" aria-label={`${counts[year] ?? 0} results`}>{counts[year] ?? 0}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

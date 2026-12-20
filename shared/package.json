@@ -1,0 +1,16 @@
+{
+  "name": "@lanier/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./results.ts",
+    "./results": "./results.ts",
+    "./tournament-pdf": "./tournament-pdf.ts",
+    "./pdf-read": "./pdf-read.ts",
+    "./pdfjs-browser": "./pdfjs-browser.ts"
+  },
+  "dependencies": {
+    "zod": "3.25.76"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+site/dist/
+site/.astro/
+studio/dist/
+studio/.sanity/
+.generated/
+.recovery-work/
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+blob-report/
+.DS_Store
+*.log

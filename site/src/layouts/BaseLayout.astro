@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import { PROGRAM } from '../content/program';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = 'Lanier Middle School speech and debate in Houston. Find team information and browse tournament results.',
+  noindex = false,
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const isHome = path === '/';
+const staging = process.env.LANIER_STAGING === '1';
+const fullTitle = isHome ? PROGRAM.name : `${title} | ${PROGRAM.name}`;
+const canonical = Astro.site ? new URL(path, Astro.site) : null;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/lanier-logo.png" />
+    <link rel="apple-touch-icon" href="/lanier-logo.png" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {(staging || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="/" aria-label="Lanier Speech and Debate home" aria-current={isHome ? 'page' : undefined}>
+          <img class="brand-mark" src="/lanier-logo.png" width="442" height="452" alt="" />
+          <span>Lanier <span class="brand-sub">Speech &amp; Debate</span></span>
+        </a>
+        <nav aria-label="Main">
+          <a href="/results/" aria-current={path.startsWith('/results/') ? 'page' : undefined}>Results</a>
+          <a class="nav-join" href="/join/" aria-current={path.startsWith('/join/') ? 'page' : undefined}>Join the team</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="shell" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="footer-brand" href="/">{PROGRAM.name}</a>
+        <div class="footer-links">
+          <a href={PROGRAM.officialProgramUrl}>Lanier Middle School</a>
+          <a href="/admin/">Coach sign-in</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

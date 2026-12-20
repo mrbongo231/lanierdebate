@@ -1,0 +1,162 @@
+{
+  "title": "Granite Ridge Middle School Fall Classic",
+  "date": "2025-10-18",
+  "archiveYear": 2025,
+  "teamAwards": [
+    {
+      "label": "Overall",
+      "placement": "3rd"
+    }
+  ],
+  "counts": {
+    "pages": 1,
+    "groups": 20,
+    "placements": 45,
+    "teamAwards": 1,
+    "leftGroups": 11,
+    "leftRows": 26,
+    "rightGroups": 9,
+    "rightRows": 19
+  },
+  "groups": [
+    {
+      "event": "Congressional Debate",
+      "rowCount": 6
+    },
+    {
+      "event": "Lincoln-Douglas Debate",
+      "rowCount": 1
+    },
+    {
+      "event": "Lincoln-Douglas Speaker Award",
+      "rowCount": 1
+    },
+    {
+      "event": "Public Forum Debate",
+      "rowCount": 4
+    },
+    {
+      "event": "Declamation",
+      "rowCount": 1
+    },
+    {
+      "event": "Dramatic Interpretation",
+      "rowCount": 1
+    },
+    {
+      "event": "Duet Acting",
+      "rowCount": 1
+    },
+    {
+      "event": "Duet Improvisation",
+      "rowCount": 2
+    },
+    {
+      "event": "Duo Interpretation",
+      "rowCount": 1
+    },
+    {
+      "event": "Extemporaneous Speaking",
+      "rowCount": 6
+    },
+    {
+      "event": "Humorous Interpretation",
+      "rowCount": 2
+    },
+    {
+      "event": "Impromptu Speaking",
+      "rowCount": 1
+    },
+    {
+      "event": "Informative Speaking",
+      "rowCount": 2
+    },
+    {
+      "event": "Lip-Sync",
+      "rowCount": 1
+    },
+    {
+      "event": "Original Oratory",
+      "rowCount": 2
+    },
+    {
+      "event": "Original Spoken Word Poetry",
+      "rowCount": 2
+    },
+    {
+      "event": "Poetry",
+      "rowCount": 4
+    },
+    {
+      "event": "Prose",
+      "rowCount": 4
+    },
+    {
+      "event": "Storytelling",
+      "rowCount": 1
+    },
+    {
+      "event": "Readers Theatre",
+      "rowCount": 2
+    }
+  ],
+  "wrapped": {
+    "lipSync": "Lena Ward, Milo Xu & Nina Young",
+    "readersTheatre": [
+      "Bea Moss, Cal Nash & Dee Owen, Elle Price, Fay Quinn",
+      "Gus Reed, Hana Stone & Ike Tran, June Vale, Kip Ward"
+    ]
+  },
+  "unapprovedEntrants": [
+    "Avery Stone",
+    "Blair Okafor",
+    "Casey Lin",
+    "Devon Marsh",
+    "Emery Quinn",
+    "Finley Park",
+    "Gale Rivera",
+    "Harper Singh & Indigo Tate",
+    "Jules Vega & Kai Moreno",
+    "Lane Foster & Micah Bell",
+    "Noor Aziz & Owen Pike",
+    "Quinn Alvarez",
+    "Rae Bennett",
+    "Sage Coleman & Tatum Diaz",
+    "Uma Ellis & Vic Farrell",
+    "Wren Grant & Xan Hayes",
+    "Yale Ibarra & Zane Jensen",
+    "Ari Kim",
+    "Bo Lawson",
+    "Cy Mercer",
+    "Drew Nolan",
+    "Eli Ortiz",
+    "Fox Patel",
+    "Gia Ramos",
+    "Hal Sosa",
+    "Lena Ward, Milo Xu & Nina Young",
+    "Ivy Turner",
+    "Jax Underwood",
+    "Kai Vance",
+    "Omar Zane",
+    "Pia Abbott",
+    "Quincy Brooks",
+    "Remy Cruz",
+    "Skye Dunn",
+    "Tory Egan",
+    "Uma Frost",
+    "Vic Gale",
+    "Wes Holt",
+    "Xia Irwin",
+    "Yuri James",
+    "Zoe Kerr",
+    "Ada Long",
+    "Bea Moss, Cal Nash &",
+    "Dee Owen, Elle Price,",
+    "Fay Quinn",
+    "Gus Reed, Hana Stone &",
+    "Ike Tran, June Vale,",
+    "Kip Ward",
+    "Bea Moss, Cal Nash & Dee Owen, Elle Price, Fay Quinn",
+    "Gus Reed, Hana Stone & Ike Tran, June Vale, Kip Ward"
+  ]
+}
