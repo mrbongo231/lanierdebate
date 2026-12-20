@@ -1,0 +1,505 @@
+{
+  "id": "result-2026-10-24-2026-woodlands-middle-school-spooktacular",
+  "slug": "2026-woodlands-middle-school-spooktacular",
+  "title": "Woodlands Middle School Spooktacular",
+  "archiveYear": 2026,
+  "datePrecision": "exact",
+  "startDate": "2026-10-24",
+  "endDate": null,
+  "eventMonth": null,
+  "postedOn": "2026-12-20",
+  "location": null,
+  "summary": "",
+  "teamAwards": [
+    {
+      "label": "Sweepstakes",
+      "placement": "1st",
+      "note": null
+    },
+    {
+      "label": "Sweepstakes",
+      "placement": "1st",
+      "note": null
+    }
+  ],
+  "eventGroups": [
+    {
+      "event": "Congressional Debate",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Dev Sanghavi",
+          "note": null
+        },
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Brandon Chen",
+          "note": null
+        },
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Leandro DeLaFuente",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Adi Sanghavi",
+          "note": null
+        },
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Paul Nguyen",
+          "note": null
+        },
+        {
+          "outcome": "7th",
+          "entrantDisplay": "Nashwan NimitMaksud",
+          "note": null
+        },
+        {
+          "outcome": "Finalist",
+          "entrantDisplay": "Thamizhko Rajarajan",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "World Schools Debate",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Bea Deyon, Mia ArguijoTrevino, Makkiyah Khan & Natalie Rubenstein",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Close out at QF’s - placement based on seeding",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Ashwin Mohan & Akash Shah",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Caden Cheng & Michael Chen",
+          "note": null
+        },
+        {
+          "outcome": "Semifinalists",
+          "entrantDisplay": "Dora Cabarcas & Nicolas Dominguez",
+          "note": null
+        },
+        {
+          "outcome": "Quarterfinalists",
+          "entrantDisplay": "Kanish Kalla & Keshav Narkar",
+          "note": null
+        },
+        {
+          "outcome": "Quarterfinalists",
+          "entrantDisplay": "Alex Guan & Viren Keswani",
+          "note": null
+        },
+        {
+          "outcome": "Quarterfinalists",
+          "entrantDisplay": "Jackson Raygor & Emmett Stern",
+          "note": null
+        },
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Andreas Cousillas & Noel Mascarenhas - Quarterfinalists Extemporaneous Speaking Viren Keswani",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Leandro DeLaFuente",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Laksh Roy",
+          "note": null
+        },
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Thamizhko Rajarajan",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Humorous Interpretation",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Henry Harris",
+          "note": null
+        },
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Seren Mason",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Impromptu Speaking",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Leandro DeLaFuente",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Original Oratory",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Elinam Dzakpasu",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Minka Mousner",
+          "note": null
+        },
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Clara Holt",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Declamation",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Mrinalini LevinSrinivasan",
+          "note": null
+        },
+        {
+          "outcome": "7th",
+          "entrantDisplay": "Mahaneeya Karthik",
+          "note": null
+        },
+        {
+          "outcome": "8th",
+          "entrantDisplay": "Sage Reid",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Dramatic Interpretation",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Sofia Bishop",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Charlotte Pine",
+          "note": null
+        },
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Maggie James",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Duo Interpretation",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Maggie James & Charles Rook",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Celina AbuNasr & Aurora Brawley",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Informative",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Adam Jiang",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Pax Davis",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Storytelling",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Sofia Bishop",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Tallulah Raleigh",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Original Spoken Word Poetry",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Sofia Bishop",
+          "note": null
+        },
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Anwita Kapat",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Duet Acting",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Zoila Lazarus & Diya Vachani",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Lydia Bower & Victoria Dennison",
+          "note": null
+        },
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Seneca Samuel & Delaney Stamey",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Jui Patel & Olivia Sawakuchi",
+          "note": null
+        },
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Defne Caliskan & Lily Pham",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Duet Improvisation",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Matthew Gates & Ishayu Shankar",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Alex Guan & Ashwin Mohan",
+          "note": null
+        },
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Lara Borasino & Emilia Karamanian",
+          "note": null
+        },
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Camila Minisini & Diya Vachani",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Poetry",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Elinam Dzakpasu",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Mrinalini LevinSrinivasan",
+          "note": null
+        },
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Alicia Dean",
+          "note": null
+        },
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Vicky Carrascal",
+          "note": null
+        },
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Nellie Witz",
+          "note": null
+        },
+        {
+          "outcome": "7th",
+          "entrantDisplay": "Henry Harris",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Prose",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Sofia Bishop",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Natalie Tsavachidou",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Caroline Miller",
+          "note": null
+        },
+        {
+          "outcome": "7th",
+          "entrantDisplay": "Stella Taurel",
+          "note": null
+        },
+        {
+          "outcome": "8th",
+          "entrantDisplay": "Emilia Karamanian",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Program of Oral Interpretation",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Elinam Dzakpasu",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Mia RamirezAlvarez",
+          "note": null
+        },
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Celina AbuNasr",
+          "note": null
+        },
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Vanessa O’Connor",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Katie Moore",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Solo Improvisation",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Henry Harris",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Television Commercial",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Olva Madani",
+          "note": null
+        },
+        {
+          "outcome": "8th",
+          "entrantDisplay": "Seren Mason",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Readers Theatre",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Celina AbuNasr, Maria Garza & Diya Vachani - 2nd Vocal Solo Olivia Sawakuchi",
+          "note": null
+        }
+      ]
+    }
+  ],
+  "origin": "coach",
+  "completeness": "complete",
+  "sources": []
+}
