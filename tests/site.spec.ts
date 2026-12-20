@@ -11,19 +11,17 @@ function visibleResults(page: Page) {
   return page.locator('[data-result-item]:visible');
 }
 
-test('homepage features the sourced Woodlands report and real recent tournaments', async ({ page }) => {
+test('homepage links only the latest tournament', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Speech\s*&\s*Debate/);
-  const featured = page.getByRole('link', { name: /2nd Overall Woodlands Middle School Classic/ });
-  await expect(featured).toHaveAttribute('href', WOODLANDS);
+  await expect(page.locator('a[href^="/results/"]')).toHaveCount(1);
+  await expect(page.getByRole('link', { name: /College Park Middle Park Classic/ })).toHaveAttribute('href', '/results/2026-college-park-middle-park-classic/');
   await expect(page.getByRole('link', { name: /Browse results/ })).toHaveAttribute('href', ARCHIVE);
-  await expect(page.getByRole('link', { name: 'How to join' })).toHaveAttribute('href', '/join/');
+  await expect(page.getByRole('link', { name: 'Join the team' })).toHaveAttribute('href', '/join/');
   const logo = page.locator('header img.brand-mark');
   await expect(logo).toHaveAttribute('src', '/lanier-logo.png');
   await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(442);
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/lanier-logo.png');
-  await expect(visibleResults(page)).toHaveCount(3);
-  await expect(visibleResults(page).first()).toContainText('Klein Oak Tournament');
   await expect(page.locator('body')).not.toContainText(/synthetic|fixture|sample middle|preview data/i);
 });
 

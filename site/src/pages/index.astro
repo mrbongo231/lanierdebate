@@ -1,40 +1,54 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ResultList from '../components/ResultList.astro';
 import { PROGRAM } from '../content/program';
-import { formatDateLabel, getRecentResults, loadResults, resultPath } from '../lib/results';
+import { formatDateLabel, loadResults, resultPath } from '../lib/results';
 
-const featured = loadResults().find((result) => result.slug === '2025-woodlands-middle-school-classic');
-const award = featured?.teamAwards[0];
-const recent = getRecentResults(4).filter((result) => result.id !== featured?.id).slice(0, 3);
+const latest = [...loadResults()].sort((a, b) => {
+  const posted = (b.postedOn ?? '').localeCompare(a.postedOn ?? '');
+  if (posted !== 0) return posted;
+  const aDate = a.startDate ?? a.eventMonth ?? '';
+  const bDate = b.startDate ?? b.eventMonth ?? '';
+  return bDate.localeCompare(aDate) || b.slug.localeCompare(a.slug);
+})[0];
+const award = latest?.teamAwards[0];
+const eventCount = latest?.eventGroups.length ?? 0;
 ---
 
 <BaseLayout title={PROGRAM.name}>
   <section class="home-hero">
+    <p class="home-kicker">Lanier Middle School <span aria-hidden="true">·</span> Houston, Texas</p>
     <h1>Speech &amp; Debate</h1>
-    <div class="actions">
-      <a href="/results/">Browse results</a>
-      <a href="/join/">How to join</a>
+    <p class="home-lede">
+      A middle school team for students who like to speak, argue, perform, and tell stories.
+      We compete in debate and individual events across Houston.
+    </p>
+    <div class="actions home-actions">
+      <a class="home-cta" href="/join/">Join the team</a>
+      <a class="text-link" href="/results/">Browse results</a>
     </div>
   </section>
 
-  {featured && award && (
+  {latest && (
     <section class="home-latest" aria-labelledby="latest-heading">
-      <h2 id="latest-heading">Latest result</h2>
-      <a class="latest-result" href={resultPath(featured.slug)}>
-        <span class="latest-date">{formatDateLabel(featured)}</span>
-        <span class="latest-line"><strong>{award.placement ? `${award.placement} ${award.label}` : award.label}</strong> <span class="latest-title">{featured.title}</span></span>
-      </a>
-    </section>
-  )}
-
-  {recent.length > 0 && (
-    <section class="home-results" aria-labelledby="recent-heading">
-      <div class="section-head">
-        <h2 id="recent-heading">Recent results</h2>
-        <a class="text-link" href="/results/">All results</a>
+      <div class="home-latest-head">
+        <h2 id="latest-heading">Latest tournament</h2>
+        <span class="home-latest-date">{formatDateLabel(latest)}</span>
       </div>
-      <ResultList results={recent} />
+      <a class="latest-card" href={resultPath(latest.slug)}>
+        <span class="latest-card-body">
+          <span class="latest-title">{latest.title}</span>
+          {award && (
+            <span class="latest-award">
+              {award.placement ? `${award.placement} ${award.label}` : award.label}
+            </span>
+          )}
+          <span class="latest-meta">
+            {eventCount > 0 && `${eventCount} events`}
+            {eventCount > 0 && <span aria-hidden="true"> · </span>}
+            See full results <span aria-hidden="true">→</span>
+          </span>
+        </span>
+      </a>
     </section>
   )}
 </BaseLayout>
