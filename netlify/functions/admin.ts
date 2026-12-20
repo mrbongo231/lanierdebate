@@ -8,7 +8,7 @@ import {
   isRealCalendarDate,
   resultSchema,
   type TournamentResult,
-} from '@lanier/shared/results';
+} from '../../shared/results.ts';
 
 /**
  * Coach admin API for the static site.
@@ -777,7 +777,20 @@ async function handleAdminRequestInner(request: Request, env: Env): Promise<Resp
   return jsonResponse({ ok: false, error: 'Unknown action.' }, 400);
 }
 
-export async function handleAdminRequest(request: Request, env: Env = process.env): Promise<Response> {
+/** Netlify Functions v2 exposes site variables on Netlify.env, not always on process.env. */
+function runtimeEnv(): Env {
+  const getter = (globalThis as { Netlify?: { env?: { get?: (key: string) => string | undefined } } }).Netlify?.env?.get;
+  if (!getter) return process.env;
+  return new Proxy(process.env as Env, {
+    get(target, prop) {
+      if (typeof prop !== 'string') return undefined;
+      const value = getter(prop);
+      return value !== undefined ? value : target[prop];
+    },
+  });
+}
+
+export async function handleAdminRequest(request: Request, env: Env = runtimeEnv()): Promise<Response> {
   try {
     return await handleAdminRequestInner(request, env);
   } catch (error) {
