@@ -779,12 +779,12 @@ async function handleAdminRequestInner(request: Request, env: Env): Promise<Resp
 
 /** Netlify Functions v2 exposes site variables on Netlify.env, not always on process.env. */
 function runtimeEnv(): Env {
-  const getter = (globalThis as { Netlify?: { env?: { get?: (key: string) => string | undefined } } }).Netlify?.env?.get;
-  if (!getter) return process.env;
+  const netlifyEnv = (globalThis as { Netlify?: { env?: { get?: (key: string) => string | undefined } } }).Netlify?.env;
+  if (!netlifyEnv?.get) return process.env;
   return new Proxy(process.env as Env, {
     get(target, prop) {
       if (typeof prop !== 'string') return undefined;
-      const value = getter(prop);
+      const value = netlifyEnv.get!(prop);
       return value !== undefined ? value : target[prop];
     },
   });
@@ -799,4 +799,7 @@ export async function handleAdminRequest(request: Request, env: Env = runtimeEnv
   }
 }
 
-export default handleAdminRequest;
+/** Netlify passes (request, context) to the default export, so ignore its second argument. */
+export default function netlifyHandler(request: Request): Promise<Response> {
+  return handleAdminRequest(request, runtimeEnv());
+}
