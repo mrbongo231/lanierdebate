@@ -1,10 +1,10 @@
 {
-  "id": "result-2026-10-03-2026-bellaire-forensic-tournament",
+  "id": "result-2026-10-02-2026-bellaire-forensic-tournament",
   "slug": "2026-bellaire-forensic-tournament",
   "title": "Bellaire Forensic Tournament",
   "archiveYear": 2026,
   "datePrecision": "exact",
-  "startDate": "2026-10-03",
+  "startDate": "2026-10-02",
   "endDate": null,
   "eventMonth": null,
   "postedOn": "2026-12-20",
@@ -19,40 +19,55 @@
   ],
   "eventGroups": [
     {
-      "event": "Top 4 Places Based on Seeding",
+      "event": "Novice Public Forum Debate",
       "division": null,
-      "note": null,
+      "note": "Top 4 Places Based on Seeding",
       "placements": [
         {
           "outcome": "1st",
           "entrantDisplay": "Alex Guan & Viren Keswani",
-          "note": null
+          "note": "Top 4 Places Based on Seeding"
         },
         {
           "outcome": "2nd",
           "entrantDisplay": "Austin Gao & Kyle Hu",
-          "note": null
+          "note": "Top 4 Places Based on Seeding"
         },
         {
           "outcome": "3rd",
           "entrantDisplay": "Michael Chen & Caden Cheng",
-          "note": null
+          "note": "Top 4 Places Based on Seeding"
         },
         {
           "outcome": "4th",
           "entrantDisplay": "Kanish Kalla & Keshav Narkar",
-          "note": null
+          "note": "Top 4 Places Based on Seeding"
+        },
+        {
+          "outcome": "Quarterfinalist",
+          "entrantDisplay": "Andreas Cousillas & Noel Mascarenhas",
+          "note": "Non-Advancing Quarterfinalists Due To Seeding"
+        },
+        {
+          "outcome": "Quarterfinalist",
+          "entrantDisplay": "Jackson Raygor & Emmett Stern",
+          "note": "Non-Advancing Quarterfinalists Due To Seeding"
+        },
+        {
+          "outcome": "Quarterfinalist",
+          "entrantDisplay": "Ashwin Mohan & Akash Shah",
+          "note": "Non-Advancing Quarterfinalists Due To Seeding"
         }
       ]
     },
     {
-      "event": "Non-Advancing Quarterfinalists Due To Seeding",
+      "event": "Novice Lincoln-Douglas Debate",
       "division": null,
       "note": null,
       "placements": [
         {
           "outcome": "Quarterfinalist",
-          "entrantDisplay": "Andreas Cousillas & Noel Mascarenhas Jackson Raygor & Emmett Stern Ashwin Mohan & Akash Shah Novice Lincoln-Douglas Debate Miles Luzuriaga",
+          "entrantDisplay": "Miles Luzuriaga",
           "note": null
         }
       ]
