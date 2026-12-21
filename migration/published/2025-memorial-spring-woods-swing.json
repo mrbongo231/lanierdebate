@@ -1,0 +1,423 @@
+{
+  "id": "result-2025-09-27-2025-memorial-spring-woods-swing",
+  "slug": "2025-memorial-spring-woods-swing",
+  "title": "Memorial/spring Woods Swing",
+  "archiveYear": 2025,
+  "datePrecision": "exact",
+  "startDate": "2025-09-27",
+  "endDate": null,
+  "eventMonth": null,
+  "postedOn": "2026-12-20",
+  "location": null,
+  "summary": "",
+  "teamAwards": [
+    {
+      "label": "Overall Sweepstakes Winner",
+      "placement": null,
+      "note": null
+    }
+  ],
+  "eventGroups": [
+    {
+      "event": "Novice Public Forum Debate",
+      "division": null,
+      "note": "Close out in Finals - Places based on seeding",
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Michael Chen & Caden Cheng",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Viren Keswani & Ashwin Mohan",
+          "note": null
+        },
+        {
+          "outcome": "Semifinalists",
+          "entrantDisplay": "Alex Guan & Akash Shah",
+          "note": null
+        },
+        {
+          "outcome": "Quarterfinalists",
+          "entrantDisplay": "Killian Chao & Adam Razouki",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Novice Congress (Mustang)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Serena Bentsen",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Dev Sanghavi",
+          "note": null
+        },
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Amy Li",
+          "note": null
+        },
+        {
+          "outcome": "Finalist",
+          "entrantDisplay": "Asa Leonard",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Novice Congress (Tiger)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Serena Bentsen",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Dev Sanghavi",
+          "note": null
+        },
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Amy Li",
+          "note": null
+        },
+        {
+          "outcome": "Finalist",
+          "entrantDisplay": "Henry Lee",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Duet Acting (Mustang)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Rowan Russell & Cecilia Waterhouse",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Alara Romman & Isis Six",
+          "note": null
+        },
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Chloe Borda Nassiff & Nihira Lingamaneni",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Novice Extemporaneous (Mustang)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "George Xue",
+          "note": null
+        },
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Ahaana Singla",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Prose (Mustang)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Jadiah Freeman",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Mahaneeya Karthik",
+          "note": null
+        },
+        {
+          "outcome": "7th",
+          "entrantDisplay": "Emma Wallace",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Humorous (Mustang)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Maggie James",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Original Oratory (Mustang)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "Semifinalist",
+          "entrantDisplay": "Mahaneeya Karthik",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Duo Interp (Mustang)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Ava Laster & Ariana Pouran",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Poetry (Mustang)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Emma Wallace",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Ariana Pouran",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Domestic Extemp (Tiger)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Jasper Lin",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Duo Interp (Tiger)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Pardis Angeles & Abbi Perry",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Lea Toelke & Avni Vachani",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Humorous (Tiger)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Holdt Sparker",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Impromptu Speaking (Tiger)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Catherine Blackwell",
+          "note": null
+        },
+        {
+          "outcome": "Semifinalist",
+          "entrantDisplay": "Holdt Sparker",
+          "note": null
+        },
+        {
+          "outcome": "Semifinalist",
+          "entrantDisplay": "Jasper Lin",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Original Oratory (Tiger)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Catherine Blackwell",
+          "note": null
+        },
+        {
+          "outcome": "Semifinalist",
+          "entrantDisplay": "Camila Carrette",
+          "note": null
+        },
+        {
+          "outcome": "Semifinalist",
+          "entrantDisplay": "Kiran Shah",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Poetry (Tiger)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Mahaneeya Karthik",
+          "note": null
+        },
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Mrinalini Levin-Srinivasan",
+          "note": null
+        },
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Mia Varughese",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Ariana Pouran",
+          "note": null
+        },
+        {
+          "outcome": "Semifinalist",
+          "entrantDisplay": "Maggie James",
+          "note": null
+        },
+        {
+          "outcome": "Semifinalist",
+          "entrantDisplay": "Nellie Witz",
+          "note": null
+        },
+        {
+          "outcome": "Semifinalist",
+          "entrantDisplay": "Michelle Trewick",
+          "note": null
+        },
+        {
+          "outcome": "Semifinalist",
+          "entrantDisplay": "Andrew de la Garza",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Novice Extemporaneous (Tiger)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Catherine Blackwell",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Srihith Gadigota",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Prose (Tiger)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Emma Wallace",
+          "note": null
+        },
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Dulce Nunez",
+          "note": null
+        },
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Nellie Witz",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Cecilia Waterhouse",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Duet Acting (Tiger)",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Rowan Russell & Cecilia Waterhouse",
+          "note": null
+        },
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Andrew de la Garza & Maggie James",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Defne Caliskan & Lily Pham",
+          "note": null
+        },
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Mrinalini Levin Srinivasan & Aadhya Pothuru",
+          "note": null
+        }
+      ]
+    }
+  ],
+  "origin": "coach",
+  "completeness": "complete",
+  "sources": []
+}
