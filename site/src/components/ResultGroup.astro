@@ -10,6 +10,15 @@ if (anonymous) {
     counts.set(key, { label: outcome, count: (previous?.count ?? 0) + 1 });
   }
 }
+const sections: Array<{ note: string | null; rows: typeof group.placements }> = [];
+if (!anonymous) {
+  for (const row of group.placements) {
+    const note = row.note && row.note !== group.note ? row.note : null;
+    const last = sections.at(-1);
+    if (last && last.note === note) last.rows.push(row);
+    else sections.push({ note, rows: [row] });
+  }
+}
 ---
 
 <section class="event-block">
@@ -19,12 +28,16 @@ if (anonymous) {
   <ul>
     {anonymous ? [...counts.values()].map(({ label, count }) => (
       <li><span>{label}</span>{count > 1 && <small>{count} entries</small>}</li>
-    )) : group.placements.map((row) => (
-      <li class="placement-row">
-        <span>{row.entrantDisplay ?? 'Entrant unavailable'}</span>
-        <span class="placement-outcome">{row.outcome}</span>
-        {row.note && <small>{row.note}</small>}
-      </li>
+    )) : sections.map((section) => (
+      <Fragment>
+        {section.note && <li class="subsection-head">{section.note}</li>}
+        {section.rows.map((row) => (
+          <li class="placement-row">
+            <span>{row.entrantDisplay ?? 'Entrant unavailable'}</span>
+            <span class="placement-outcome">{row.outcome}</span>
+          </li>
+        ))}
+      </Fragment>
     ))}
   </ul>
 </section>

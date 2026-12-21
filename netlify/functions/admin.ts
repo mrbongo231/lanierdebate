@@ -33,7 +33,7 @@ interface PublishInput {
       event: string;
       division?: string | null;
       note?: string | null;
-      placements?: Array<{ outcome: string; entrantDisplay?: string | null }>;
+      placements?: Array<{ outcome: string; entrantDisplay?: string | null; note?: string | null }>;
     }>;
 }
 
@@ -90,6 +90,12 @@ const publishInputSchema = z
                       .string()
                       .trim()
                       .max(160)
+                      .nullish()
+                      .transform((value) => (value && value.length > 0 ? value : null)),
+                    note: z
+                      .string()
+                      .trim()
+                      .max(240)
                       .nullish()
                       .transform((value) => (value && value.length > 0 ? value : null)),
                   })
@@ -164,7 +170,7 @@ export function buildPublishedResult(input: unknown, now: Date = new Date()): Ad
         placements: (group.placements ?? []).map((placement) => ({
           outcome: placement.outcome,
           entrantDisplay: placement.entrantDisplay ?? null,
-          note: null,
+          note: placement.note ?? null,
         })),
       })),
     origin: 'coach',

@@ -158,6 +158,45 @@ test('italic subsection notes stay under their event and wrapped outcomes stay s
   );
 });
 
+test('seeding subsections keep event headings and give bare names the subsection outcome', () => {
+  const page = singlePage([
+    frag('BELLAIRE FORENSIC TOURNAMENT - OCTOBER 2 & 3, 2026', 148, 46, 316, 11),
+    frag('Novice Public Forum Debate', 72, 94, 160, 10, true),
+    frag('Top 4 Places Based on Seeding', 72, 107, 180, 10, false, true),
+    frag('Alex Guan & Viren Keswani - 1st', 72, 121, 200),
+    frag('Austin Gao & Kyle Hu - 2nd', 72, 134, 200),
+    frag('Non-Advancing Quarterfinalists Due To Seeding', 72, 147, 260, 10, false, true),
+    frag('Andreas Cousillas & Noel Mascarenhas', 72, 160, 220),
+    frag('Jackson Raygor & Emmett Stern', 72, 173, 220),
+    frag('Ashwin Mohan & Akash Shah', 72, 186, 220),
+    frag('Novice Lincoln-Douglas Debate', 72, 213, 180, 10, true),
+    frag('Miles Luzuriaga - Quarterfinalist', 72, 226, 200),
+  ]);
+  const parsed = parseTournamentPdf(page);
+  assert.equal(parsed.counts.groups, 2);
+  assert.equal(parsed.counts.placements, 6);
+  assert.equal(parsed.issues.some((issue) => issue.severity === 'error'), false);
+  const pf = parsed.candidate.eventGroups[0]!;
+  assert.equal(pf.event, 'Novice Public Forum Debate');
+  assert.equal(pf.note, 'Top 4 Places Based on Seeding');
+  assert.deepEqual(
+    pf.placements.map((row) => [row.sourceEntrantLabel, row.outcome, row.note]),
+    [
+      ['Alex Guan & Viren Keswani', '1st', 'Top 4 Places Based on Seeding'],
+      ['Austin Gao & Kyle Hu', '2nd', 'Top 4 Places Based on Seeding'],
+      ['Andreas Cousillas & Noel Mascarenhas', 'Quarterfinalist', 'Non-Advancing Quarterfinalists Due To Seeding'],
+      ['Jackson Raygor & Emmett Stern', 'Quarterfinalist', 'Non-Advancing Quarterfinalists Due To Seeding'],
+      ['Ashwin Mohan & Akash Shah', 'Quarterfinalist', 'Non-Advancing Quarterfinalists Due To Seeding'],
+    ],
+  );
+  const ld = parsed.candidate.eventGroups[1]!;
+  assert.equal(ld.event, 'Novice Lincoln-Douglas Debate');
+  assert.deepEqual(
+    ld.placements.map((row) => [row.sourceEntrantLabel, row.outcome]),
+    [['Miles Luzuriaga', 'Quarterfinalist']],
+  );
+});
+
 test('one-column report parses cleanly', async () => {
   const parsed = await parseFixture('tests/fixtures/reports/synthetic-one-column.pdf');
   assert.equal(parsed.candidate.title, 'Riverbend Novice Classic');

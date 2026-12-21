@@ -166,6 +166,10 @@ button, input { font: inherit; }
 .event-block li { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; border-top: 1px solid var(--line-soft); padding-block: .22rem; font-size: .96rem; }
 .event-block .placement-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .75rem; }
 .placement-row small { grid-column: 1 / -1; }
+.event-block .subsection-head {
+  display: block; margin-top: .55rem; padding-top: .3rem; border-top: 1px solid var(--line-soft);
+  font-family: var(--sans); font-size: .8rem; color: var(--muted);
+}
 .placement-outcome { font-family: var(--sans); font-size: .82rem; color: var(--muted); text-align: right; }
 .event-block small, .division { font-family: var(--sans); color: var(--muted); }
 .division { font-size: .8rem; }

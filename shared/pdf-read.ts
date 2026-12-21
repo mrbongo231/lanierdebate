@@ -110,6 +110,46 @@ function isItalicFont(fontName: string | undefined, fontFamily: string | undefin
   return /italic|oblique/iu.test(label);
 }
 
+interface RawFontStyle {
+  bold: boolean;
+  italic: boolean;
+}
+
+/**
+ * PDF.js gives some embedded fonts opaque names such as g_d0_f1 and a generic
+ * sans-serif family, so bold and italic flags are lost. Read the BaseFont names
+ * directly from the PDF objects, in load order, to recover those styles.
+ */
+function rawFontStyles(bytes: Uint8Array): RawFontStyle[] {
+  let text: string;
+  try {
+    text = new TextDecoder('latin1').decode(bytes);
+  } catch {
+    return [];
+  }
+  const styles: RawFontStyle[] = [];
+  const objectPattern = /\d+\s+0\s+obj\b([\s\S]*?)endobj/g;
+  let match: RegExpExecArray | null;
+  let lastName = '';
+  while ((match = objectPattern.exec(text))) {
+    const body = match[1] ?? '';
+    if (!/\/Type\s*\/Font\b/u.test(body)) continue;
+    const name = /\/BaseFont\s*\/([^\s/>]+)/u.exec(body)?.[1];
+    if (!name || name === lastName) continue;
+    lastName = name;
+    styles.push({
+      bold: /bold|black|heavy|semibold|demi/iu.test(name),
+      italic: /italic|oblique/iu.test(name),
+    });
+  }
+  return styles;
+}
+
+function rawFontIndex(fontName: string | undefined): number | null {
+  const match = fontName ? /(?:^|_)f(\d+)$/u.exec(fontName) : null;
+  return match ? Number(match[1]) : null;
+}
+
 /**
  * Extract positioned text pages using a PDF.js-compatible module.
  * Kept separate from the browser worker wrapper so tests can pass the legacy Node build.
@@ -130,6 +170,7 @@ export async function extractPositionedPages(pdfjs: PdfJsLike, bytes: Uint8Array
       return pdfError('too-many-pages');
     }
     const pages: PdfPageFragments[] = [];
+    const embeddedStyles = rawFontStyles(bytes);
     let hasText = false;
     for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber += 1) {
       const page = await document.getPage(pageNumber);
@@ -141,14 +182,16 @@ export async function extractPositionedPages(pdfjs: PdfJsLike, bytes: Uint8Array
         if (!Array.isArray(item.transform)) continue;
         const transform = pdfjs.Util.transform(viewport.transform, item.transform);
         const style = item.fontName && textContent.styles ? textContent.styles[item.fontName] : undefined;
+        const index = rawFontIndex(item.fontName);
+        const embedded = index !== null ? embeddedStyles[index - 1] : undefined;
         items.push({
           str: item.str,
           x: transform[4] ?? 0,
           y: transform[5] ?? 0,
           width: typeof item.width === 'number' ? item.width : 0,
           height: typeof item.height === 'number' ? item.height : 10,
-          bold: isBoldFont(item.fontName, style?.fontFamily),
-          italic: isItalicFont(item.fontName, style?.fontFamily),
+          bold: embedded?.bold || isBoldFont(item.fontName, style?.fontFamily),
+          italic: embedded?.italic || isItalicFont(item.fontName, style?.fontFamily),
         });
       }
       if (items.length > 0) hasText = true;

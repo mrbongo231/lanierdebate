@@ -310,13 +310,32 @@ function isLikelyContinuation(text: string): boolean {
 function isSubsectionLine(line: Line, suffix: SuffixMatch): boolean {
   if (suffix.kind !== 'none') return false;
   if (/,|&/u.test(line.text)) return false;
-  const cue = /^close[\s-]?out\b|\bplacement based on seeding\b|^seeding\b/iu;
-  return cue.test(line.text) || (line.italic && !isOrdinaryHeading(line.text));
+  const cue = /\bseeding\b|\bclose[\s-]?out\b|\bnon-advancing\b|\bplaces? based on\b|\bdue to\b/iu;
+  return cue.test(line.text) || line.italic;
 }
 
-function isOrdinaryHeading(text: string): boolean {
-  const words = normalizeSpaces(text).split(' ');
-  return words.length <= 8 && words.every((word) => /^[A-Z0-9]/u.test(word));
+const EVENT_HEADING_CUE =
+  /debate|speaking|interpretation|oratory|poetry|prose|storytelling|congress|acting|theatre|theater|improvisation|commercial|readers|declamation|dramatic|humorous|duo|solo|vocal|lip[\s-]?sync|program of oral|original|informative|extemporaneous|impromptu/iu;
+
+/** A subsection like "Non-Advancing Quarterfinalists Due To Seeding" gives its rows an outcome. */
+function defaultOutcomeForSubsection(text: string): string | null {
+  const lower = text.toLowerCase();
+  const cues: Array<[RegExp, string]> = [
+    [/triple octafinalist/u, 'Triple Octafinalist'],
+    [/double octafinalist/u, 'Double Octafinalist'],
+    [/octafinalist/u, 'Octafinalist'],
+    [/quarterfinalist/u, 'Quarterfinalist'],
+    [/semifinalist/u, 'Semifinalist'],
+    [/finalist/u, 'Finalist'],
+    [/champion/u, 'Champion'],
+    [/runner-up|runner up/u, 'Runner-up'],
+    [/alternate/u, 'Alternate'],
+    [/honorable mention/u, 'Honorable Mention'],
+  ];
+  for (const [pattern, outcome] of cues) {
+    if (pattern.test(lower)) return outcome;
+  }
+  return null;
 }
 
 /** Coalesce positioned fragments into baseline-ordered lines. */
@@ -415,6 +434,7 @@ function clusterStarts(lines: Line[], tolerance: number): Line[][] {
 interface LaneState {
   currentGroup: CandidateGroup | null;
   pending: { lines: string[]; page: number; bold: boolean } | null;
+  subsection: { text: string; defaultOutcome: string | null } | null;
 }
 
 export function parseTournamentPdf(pages: PdfPageFragments[]): ParseResult {
@@ -446,6 +466,7 @@ export function parseTournamentPdf(pages: PdfPageFragments[]): ParseResult {
     const group: CandidateGroup = { event: event || 'Unidentified event', division, note: null, placements: [] };
     eventGroups.push(group);
     state.currentGroup = group;
+    state.subsection = null;
     return group;
   };
 
@@ -566,7 +587,7 @@ export function parseTournamentPdf(pages: PdfPageFragments[]): ParseResult {
     lanes.forEach((lines, laneIndex) => {
       let state = laneStates.get(laneIndex);
       if (!state) {
-        state = { currentGroup: null, pending: null };
+        state = { currentGroup: null, pending: null, subsection: null };
         laneStates.set(laneIndex, state);
       }
       const carried = carriedPending.get(laneIndex);
@@ -584,12 +605,13 @@ export function parseTournamentPdf(pages: PdfPageFragments[]): ParseResult {
           const standalone = normalizeOutcome(line.text);
           if (standalone) {
             const label = normalizeSpaces(state.pending.lines.join(' ')).replace(/[-–—]+\s*$/u, '').trim();
+            const subsection = state.subsection;
             state.pending = null;
             state.currentGroup.placements.push({
               outcome: standalone,
               sourceEntrantLabel: label || null,
               entrantDisplay: null,
-              note: null,
+              note: subsection?.text ?? null,
             });
             return;
           }
@@ -608,9 +630,8 @@ export function parseTournamentPdf(pages: PdfPageFragments[]): ParseResult {
             unmatchedLines += 1;
             state.pending = null;
           }
-          state.currentGroup.note = state.currentGroup.note
-            ? `${state.currentGroup.note} ${line.text}`
-            : line.text;
+          if (!state.currentGroup.note) state.currentGroup.note = line.text;
+          state.subsection = { text: line.text, defaultOutcome: defaultOutcomeForSubsection(line.text) };
           return;
         }
         if (suffix.kind === 'outcome') {
@@ -638,9 +659,31 @@ export function parseTournamentPdf(pages: PdfPageFragments[]): ParseResult {
             outcome: suffix.outcome,
             sourceEntrantLabel: label || null,
             entrantDisplay: null,
-            note: null,
+            note: state.subsection?.text ?? null,
           });
           return;
+        }
+        // Under a subsection such as "Non-Advancing Quarterfinalists Due To Seeding",
+        // bare entrant names take that subsection outcome until the next heading.
+        if (state.currentGroup && state.subsection?.defaultOutcome) {
+          const looksLikeHeading =
+            line.bold || (EVENT_HEADING_CUE.test(line.text) && !state.pending && !/,|&/u.test(line.text));
+          if (!looksLikeHeading) {
+            const parts = state.pending ? [...state.pending.lines, line.text] : [line.text];
+            state.pending = null;
+            if (/[,&-]\s*$/u.test(line.text) || isLikelyContinuation(line.text)) {
+              state.pending = { lines: parts, page: pageNumber, bold: line.bold };
+              return;
+            }
+            const label = normalizeSpaces(parts.join(' ')).replace(/[-–—]+\s*$/u, '').trim();
+            state.currentGroup.placements.push({
+              outcome: state.subsection.defaultOutcome,
+              sourceEntrantLabel: label || null,
+              entrantDisplay: null,
+              note: state.subsection.text,
+            });
+            return;
+          }
         }
         if (suffix.kind === 'record') {
           addIssue({
