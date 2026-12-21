@@ -1,0 +1,289 @@
+{
+  "id": "result-2026-10-03-2026-bellaire-forensic-tournament",
+  "slug": "2026-bellaire-forensic-tournament",
+  "title": "Bellaire Forensic Tournament",
+  "archiveYear": 2026,
+  "datePrecision": "exact",
+  "startDate": "2026-10-03",
+  "endDate": null,
+  "eventMonth": null,
+  "postedOn": "2026-12-20",
+  "location": null,
+  "summary": "",
+  "teamAwards": [
+    {
+      "label": "Overall Sweepstakes",
+      "placement": "1st",
+      "note": null
+    }
+  ],
+  "eventGroups": [
+    {
+      "event": "Top 4 Places Based on Seeding",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Alex Guan & Viren Keswani",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Austin Gao & Kyle Hu",
+          "note": null
+        },
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Michael Chen & Caden Cheng",
+          "note": null
+        },
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Kanish Kalla & Keshav Narkar",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Non-Advancing Quarterfinalists Due To Seeding",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "Quarterfinalist",
+          "entrantDisplay": "Andreas Cousillas & Noel Mascarenhas Jackson Raygor & Emmett Stern Ashwin Mohan & Akash Shah Novice Lincoln-Douglas Debate Miles Luzuriaga",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Novice Congress",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Dev Sanghavi",
+          "note": null
+        },
+        {
+          "outcome": "7th",
+          "entrantDisplay": "Paul Nguyen",
+          "note": null
+        },
+        {
+          "outcome": "Finalist",
+          "entrantDisplay": "Leandro DeLaFuente",
+          "note": null
+        },
+        {
+          "outcome": "Finalist",
+          "entrantDisplay": "Henry Zhao",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Duo Interpretation",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Sofia Bishop & Emilia Karamanian",
+          "note": null
+        },
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Minka Mousner & Eden Pirataie",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Dramatic",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Charlotte Pine",
+          "note": null
+        },
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Maggie James",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Duet Acting",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Zoila Lazarus & Diya Vachani",
+          "note": null
+        },
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Juliette PitcherBaur & Olivia Sawakuchi",
+          "note": null
+        },
+        {
+          "outcome": "7th",
+          "entrantDisplay": "Zoi Nelson & Colette Richbourg",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Novice Extemporaneous Speaking",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Thamizhko Rajarajan",
+          "note": null
+        },
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Samuel Chiang",
+          "note": null
+        },
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Otto Zwald",
+          "note": null
+        },
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Dora Cabarcas",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Humorous",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Henry Harris",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Original Oratory",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Minka Mousner",
+          "note": null
+        },
+        {
+          "outcome": "Semifinalist",
+          "entrantDisplay": "Mahaneeya Karthik",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Poetry",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Elinam Dzakpasu",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Claire Charlot",
+          "note": null
+        },
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Maggie James",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Danielle Mazilu",
+          "note": null
+        },
+        {
+          "outcome": "6th",
+          "entrantDisplay": "Henry Harris",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Program of Oral Interpretation",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Elinam Dzakpasu",
+          "note": null
+        },
+        {
+          "outcome": "7th",
+          "entrantDisplay": "Claire Charlot",
+          "note": null
+        }
+      ]
+    },
+    {
+      "event": "Prose",
+      "division": null,
+      "note": null,
+      "placements": [
+        {
+          "outcome": "1st",
+          "entrantDisplay": "Natalie Tsavachidou",
+          "note": null
+        },
+        {
+          "outcome": "2nd",
+          "entrantDisplay": "Sofia Bishop",
+          "note": null
+        },
+        {
+          "outcome": "3rd",
+          "entrantDisplay": "Mahaneeya Karthik",
+          "note": null
+        },
+        {
+          "outcome": "4th",
+          "entrantDisplay": "Maddie Williamson",
+          "note": null
+        },
+        {
+          "outcome": "5th",
+          "entrantDisplay": "Caroline Miller",
+          "note": null
+        },
+        {
+          "outcome": "7th",
+          "entrantDisplay": "Vicky Carrascal",
+          "note": null
+        }
+      ]
+    }
+  ],
+  "origin": "coach",
+  "completeness": "complete",
+  "sources": []
+}
