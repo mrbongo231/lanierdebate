@@ -26,7 +26,8 @@ export function loadRootEnv(envPath: string = resolve(ROOT, '.env'), target: Nod
 }
 
 export function isProductionContext(env: NodeJS.ProcessEnv = process.env): boolean {
-  return env.CONTEXT === 'production' || env.NETLIFY_CONTEXT === 'production';
+  if (env.CONTEXT === 'production' || env.NETLIFY_CONTEXT === 'production') return true;
+  return env.CF_PAGES === '1' && env.CF_PAGES_BRANCH === 'main';
 }
 
 export function isStaging(env: NodeJS.ProcessEnv = process.env): boolean {

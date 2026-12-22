@@ -13,6 +13,6 @@
     "forceConsistentCasingInFileNames": true,
     "types": ["node"]
   },
-  "include": ["shared/**/*.ts", "scripts/**/*.ts", "tests/**/*.ts", "netlify/**/*.ts", "playwright.config.ts"],
+  "include": ["shared/**/*.ts", "scripts/**/*.ts", "tests/**/*.ts", "netlify/**/*.ts", "functions/**/*.ts", "playwright.config.ts"],
   "exclude": ["node_modules", "site", "studio"]
 }

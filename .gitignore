@@ -16,3 +16,7 @@ blob-report/
 
 # Local Netlify folder
 .netlify
+
+# Local Cloudflare/Wrangler files
+.dev.vars
+.wrangler

@@ -22,7 +22,7 @@ Check the entrant names in the preview before you publish. Entrant names from th
 Publishing needs a GitHub token and the site repository. No Sanity account is needed. A GitHub token is free.
 
 1. Make a GitHub token for the site repository. Use a fine-grained token with **Contents: Read and write** only. Keep it private.
-2. Set these variables on the Netlify site:
+2. Set these variables on the host (Cloudflare Pages or Netlify). See [CLOUDFLARE_PAGES.md](CLOUDFLARE_PAGES.md) for Cloudflare Pages steps:
 
 | Variable | Value |
 | --- | --- |
@@ -33,7 +33,7 @@ Publishing needs a GitHub token and the site repository. No Sanity account is ne
 | `GITHUB_BRANCH` | Optional. Defaults to `main`. |
 | `GITHUB_RESULTS_DIR` | Optional. Defaults to `migration/published`. |
 | `LANIER_CONTENT_MODE` | Keep `archive`. The build reads the 86 archive results and the published result files. |
-| `LANIER_BUILD_HOOK_URL` | Optional. A Netlify build hook URL. Netlify usually rebuilds on the new commit without it. |
+| `LANIER_BUILD_HOOK_URL` | Optional. A Netlify build hook or Cloudflare Pages deploy hook URL. Both hosts usually rebuild on the new commit without it. |
 | `LANIER_SITE_URL` | The public HTTPS site origin. |
 
 Then set the variables and deploy. The admin password is the only login. Do not share it in the repository.
